@@ -60,8 +60,7 @@ void initPWM(void){
 	SIM->SCGC6 |= SIM_SCGC6_TPM2_MASK; // Enable clock gate for TPM2 module
 	
 	// Set Modulo Value [(Clk Speed)/(Prescalar)]/MOD = PWM Frequency
-	// 48MHz/128 = 375kHz/750 = 500Hz
-	TPM2->MOD = 2000;
+	TPM2->MOD = 2000; 
 	
 	// Edge-Aligned PWM - Pg 553
 	TPM2->SC &= ~((TPM_SC_CMOD_MASK) | (TPM_SC_PS_MASK));
@@ -99,46 +98,30 @@ void stop(void){
 }
 
 void leftTurn(void){
-	leftRevMotors = 0;
-	rightRevMotors = 0;
-	leftMotors = 1000;
-	rightMotors = 0;
-}
-
-void rightTurn(void){
-	leftRevMotors = 0;
+	leftRevMotors = 1000;
 	rightRevMotors = 0;
 	leftMotors = 0;
 	rightMotors = 1000;
 }
 
+void rightTurn(void){
+	leftRevMotors = 0;
+	rightRevMotors = 1000;
+	leftMotors = 1000;
+	rightMotors = 0;
+}
+
 void fRight(void){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
-	leftMotors = 800;
-	rightMotors = 1000;
+	leftMotors = 1000;
+	rightMotors = 500;
 }
 
 void fLeft(void){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
-	leftMotors = 1000;
-	rightMotors = 800;
+	leftMotors = 500;
+	rightMotors = 1000;
 }
 
-int main(void){
-	SystemCoreClockUpdate();
-	initPWM();
-	
-	
-	while(1){
-		//forward();
-		//reverse();
-		//stop();
-		//rightTurn();
-		//leftTurn();
-		//fLeft();
-		//fRight();
-	}
-	
-}

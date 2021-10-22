@@ -9,15 +9,15 @@ Section Cross References
     main.o(i.main) refers to system_mkl25z4.o(i.SystemCoreClockUpdate) for SystemCoreClockUpdate
     main.o(i.main) refers to main.o(i.initLED) for initLED
     main.o(i.main) refers to main.o(i.initUART2) for initUART2
-    main.o(i.main) refers to main.o(i.initPWM) for initPWM
+    main.o(i.main) refers to motor_control.o(i.initPWM) for initPWM
     main.o(i.main) refers to main.o(i.UART2_receive_poll) for UART2_receive_poll
-    main.o(i.main) refers to main.o(i.forward) for forward
-    main.o(i.main) refers to main.o(i.led_control) for led_control
-    main.o(i.main) refers to main.o(i.leftTurn) for leftTurn
-    main.o(i.main) refers to main.o(i.rightTurn) for rightTurn
-    main.o(i.main) refers to main.o(i.fLeft) for fLeft
-    main.o(i.main) refers to main.o(i.fRight) for fRight
-    main.o(i.main) refers to main.o(i.stop) for stop
+    main.o(i.main) refers to motor_control.o(i.forward) for forward
+    main.o(i.main) refers to motor_control.o(i.reverse) for reverse
+    main.o(i.main) refers to motor_control.o(i.leftTurn) for leftTurn
+    main.o(i.main) refers to motor_control.o(i.rightTurn) for rightTurn
+    main.o(i.main) refers to motor_control.o(i.fLeft) for fLeft
+    main.o(i.main) refers to motor_control.o(i.fRight) for fRight
+    main.o(i.main) refers to motor_control.o(i.stop) for stop
     main.o(i.main) refers to main.o(.data) for rx_data
     rtx_lib.o(.constdata) refers to rtx_lib.o(.bss.os.thread.cb) for os_idle_thread_cb
     rtx_lib.o(.constdata) refers to rtx_lib.o(.bss.os.thread.stack) for os_idle_thread_stack
@@ -585,7 +585,10 @@ Removing Unused input sections from the image.
     Removing main.o(.rev16_text), (4 bytes).
     Removing main.o(.revsh_text), (4 bytes).
     Removing main.o(i.app_main), (4 bytes).
-    Removing main.o(i.backward), (2 bytes).
+    Removing main.o(i.clearRGB), (36 bytes).
+    Removing main.o(i.led_control), (72 bytes).
+    Removing motor_control.o(.rev16_text), (4 bytes).
+    Removing motor_control.o(.revsh_text), (4 bytes).
     Removing rtx_lib.o(.rev16_text), (4 bytes).
     Removing rtx_lib.o(.revsh_text), (4 bytes).
     Removing rtx_lib.o(.data), (4 bytes).
@@ -954,7 +957,7 @@ Removing Unused input sections from the image.
     Removing rtx_msgqueue.o(.text.svcRtxMessageQueueDelete), (112 bytes).
     Removing rtx_msgqueue.o(.ARM.exidx.text.svcRtxMessageQueueDelete), (8 bytes).
 
-371 unused section(s) (total 12308 bytes) removed from the image.
+374 unused section(s) (total 12422 bytes) removed from the image.
 
 ==============================================================================
 
@@ -967,25 +970,27 @@ Image Symbol Table
     RESET                                    0x00000000   Section      192  startup_mkl25z4.o(RESET)
     ../clib/../cmprslib/zerorunl.c           0x00000000   Number         0  __dczerorl.o ABSOLUTE
     ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
-    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
     ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
     ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
     ..\..\..\Source\ARM\irq_cm0.s            0x00000000   Number         0  irq_cm0.o ABSOLUTE
-    C:\Users\Kumaravel Vignesh\AppData\Local\Arm\Packs\ARM\CMSIS\5.6.0\CMSIS\RTOS2\RTX\Source\rtx_lib.c 0x00000000   Number         0  rtx_lib.o ABSOLUTE
-    C:\\Users\\Kumaravel Vignesh\\AppData\\Local\\Arm\\Packs\\ARM\\CMSIS\\5.6.0\\CMSIS\\RTOS2\\RTX\\Source\\rtx_lib.c 0x00000000   Number         0  rtx_lib.o ABSOLUTE
+    C:\Users\Joshua\AppData\Local\Arm\Packs\ARM\CMSIS\5.6.0\CMSIS\RTOS2\RTX\Source\rtx_lib.c 0x00000000   Number         0  rtx_lib.o ABSOLUTE
+    C:\\Users\\Joshua\\AppData\\Local\\Arm\\Packs\\ARM\\CMSIS\\5.6.0\\CMSIS\\RTOS2\\RTX\\Source\\rtx_lib.c 0x00000000   Number         0  rtx_lib.o ABSOLUTE
+    Motor_Control.c                          0x00000000   Number         0  motor_control.o ABSOLUTE
+    Motor_Control.c                          0x00000000   Number         0  motor_control.o ABSOLUTE
     RTE\CMSIS\RTX_Config.c                   0x00000000   Number         0  rtx_config.o ABSOLUTE
     RTE\Device\MKL25Z128xxx4\startup_MKL25Z4.s 0x00000000   Number         0  startup_mkl25z4.o ABSOLUTE
     RTE\Device\MKL25Z128xxx4\system_MKL25Z4.c 0x00000000   Number         0  system_mkl25z4.o ABSOLUTE
@@ -1050,29 +1055,27 @@ Image Symbol Table
     i.__scatterload_copy                     0x00000668   Section       14  handlers.o(i.__scatterload_copy)
     i.__scatterload_null                     0x00000676   Section        2  handlers.o(i.__scatterload_null)
     i.__scatterload_zeroinit                 0x00000678   Section       14  handlers.o(i.__scatterload_zeroinit)
-    i.clearRGB                               0x00000688   Section        0  main.o(i.clearRGB)
-    i.fLeft                                  0x000006ac   Section        0  main.o(i.fLeft)
-    i.fRight                                 0x000006c0   Section        0  main.o(i.fRight)
-    i.forward                                0x000006d4   Section        0  main.o(i.forward)
+    i.fLeft                                  0x00000688   Section        0  motor_control.o(i.fLeft)
+    i.fRight                                 0x000006a8   Section        0  motor_control.o(i.fRight)
+    i.forward                                0x000006c8   Section        0  motor_control.o(i.forward)
     i.initLED                                0x000006e4   Section        0  main.o(i.initLED)
-    i.initPWM                                0x00000770   Section        0  main.o(i.initPWM)
-    i.initUART2                              0x00000850   Section        0  main.o(i.initUART2)
-    i.led_control                            0x000008ec   Section        0  main.o(i.led_control)
-    led_control                              0x000008ed   Thumb Code    60  main.o(i.led_control)
-    i.leftTurn                               0x00000934   Section        0  main.o(i.leftTurn)
-    i.main                                   0x00000948   Section        0  main.o(i.main)
-    i.osRtxErrorNotify                       0x000009c4   Section        0  rtx_config.o(i.osRtxErrorNotify)
-    i.rightTurn                              0x000009e4   Section        0  main.o(i.rightTurn)
-    i.stop                                   0x000009f8   Section        0  main.o(i.stop)
-    .constdata                               0x00000a08   Section      100  rtx_lib.o(.constdata)
-    os_idle_thread_attr                      0x00000a08   Data          36  rtx_lib.o(.constdata)
-    os_timer_thread_attr                     0x00000a2c   Data          36  rtx_lib.o(.constdata)
-    os_timer_mq_attr                         0x00000a50   Data          24  rtx_lib.o(.constdata)
-    .rodata                                  0x00000a6c   Section      160  rtx_lib.o(.rodata)
-    __tagsym$$used                           0x00000a6c   Number         0  rtx_lib.o(.rodata)
-    __tagsym$$used                           0x00000ad4   Number         0  rtx_lib.o(.rodata)
-    [Anonymous Symbol]                       0x00000b0c   Section        0  rtx_kernel.o(.rodata.str1.4)
-    .L.str                                   0x00000b0c   Data          11  rtx_kernel.o(.rodata.str1.4)
+    i.initPWM                                0x00000770   Section        0  motor_control.o(i.initPWM)
+    i.initUART2                              0x000008f8   Section        0  main.o(i.initUART2)
+    i.leftTurn                               0x00000994   Section        0  motor_control.o(i.leftTurn)
+    i.main                                   0x000009b4   Section        0  main.o(i.main)
+    i.osRtxErrorNotify                       0x00000a2c   Section        0  rtx_config.o(i.osRtxErrorNotify)
+    i.reverse                                0x00000a4c   Section        0  motor_control.o(i.reverse)
+    i.rightTurn                              0x00000a68   Section        0  motor_control.o(i.rightTurn)
+    i.stop                                   0x00000a88   Section        0  motor_control.o(i.stop)
+    .constdata                               0x00000aa0   Section      100  rtx_lib.o(.constdata)
+    os_idle_thread_attr                      0x00000aa0   Data          36  rtx_lib.o(.constdata)
+    os_timer_thread_attr                     0x00000ac4   Data          36  rtx_lib.o(.constdata)
+    os_timer_mq_attr                         0x00000ae8   Data          24  rtx_lib.o(.constdata)
+    .rodata                                  0x00000b04   Section      160  rtx_lib.o(.rodata)
+    __tagsym$$used                           0x00000b04   Number         0  rtx_lib.o(.rodata)
+    __tagsym$$used                           0x00000b6c   Number         0  rtx_lib.o(.rodata)
+    [Anonymous Symbol]                       0x00000ba4   Section        0  rtx_kernel.o(.rodata.str1.4)
+    .L.str                                   0x00000ba4   Data          11  rtx_kernel.o(.rodata.str1.4)
     .bss.os                                  0x1ffff000   Section     4160  rtx_lib.o(.bss.os)
     os_mem                                   0x1ffff000   Data        4096  rtx_lib.o(.bss.os)
     os_isr_queue                             0x20000000   Data          64  rtx_lib.o(.bss.os)
@@ -1184,23 +1187,23 @@ Image Symbol Table
     __scatterload_copy                       0x00000669   Thumb Code    14  handlers.o(i.__scatterload_copy)
     __scatterload_null                       0x00000677   Thumb Code     2  handlers.o(i.__scatterload_null)
     __scatterload_zeroinit                   0x00000679   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    clearRGB                                 0x00000689   Thumb Code    32  main.o(i.clearRGB)
-    fLeft                                    0x000006ad   Thumb Code    16  main.o(i.fLeft)
-    fRight                                   0x000006c1   Thumb Code    16  main.o(i.fRight)
-    forward                                  0x000006d5   Thumb Code    12  main.o(i.forward)
+    fLeft                                    0x00000689   Thumb Code    22  motor_control.o(i.fLeft)
+    fRight                                   0x000006a9   Thumb Code    22  motor_control.o(i.fRight)
+    forward                                  0x000006c9   Thumb Code    20  motor_control.o(i.forward)
     initLED                                  0x000006e5   Thumb Code   124  main.o(i.initLED)
-    initPWM                                  0x00000771   Thumb Code   210  main.o(i.initPWM)
-    initUART2                                0x00000851   Thumb Code   142  main.o(i.initUART2)
-    leftTurn                                 0x00000935   Thumb Code    14  main.o(i.leftTurn)
-    main                                     0x00000949   Thumb Code   118  main.o(i.main)
-    osRtxErrorNotify                         0x000009c5   Thumb Code    32  rtx_config.o(i.osRtxErrorNotify)
-    rightTurn                                0x000009e5   Thumb Code    14  main.o(i.rightTurn)
-    stop                                     0x000009f9   Thumb Code    10  main.o(i.stop)
-    osRtxUserSVC                             0x00000a68   Data           4  rtx_lib.o(.constdata)
-    osRtxConfig                              0x00000a6c   Data         104  rtx_lib.o(.rodata)
-    os_cb_sections                           0x00000ad4   Data          56  rtx_lib.o(.rodata)
-    Region$$Table$$Base                      0x00000b18   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x00000b38   Number         0  anon$$obj.o(Region$$Table)
+    initPWM                                  0x00000771   Thumb Code   376  motor_control.o(i.initPWM)
+    initUART2                                0x000008f9   Thumb Code   142  main.o(i.initUART2)
+    leftTurn                                 0x00000995   Thumb Code    24  motor_control.o(i.leftTurn)
+    main                                     0x000009b5   Thumb Code   116  main.o(i.main)
+    osRtxErrorNotify                         0x00000a2d   Thumb Code    32  rtx_config.o(i.osRtxErrorNotify)
+    reverse                                  0x00000a4d   Thumb Code    20  motor_control.o(i.reverse)
+    rightTurn                                0x00000a69   Thumb Code    22  motor_control.o(i.rightTurn)
+    stop                                     0x00000a89   Thumb Code    16  motor_control.o(i.stop)
+    osRtxUserSVC                             0x00000b00   Data           4  rtx_lib.o(.constdata)
+    osRtxConfig                              0x00000b04   Data         104  rtx_lib.o(.rodata)
+    os_cb_sections                           0x00000b6c   Data          56  rtx_lib.o(.rodata)
+    Region$$Table$$Base                      0x00000bb0   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x00000bd0   Number         0  anon$$obj.o(Region$$Table)
     .bss.os.msgqueue.cb$$Base                0x20000040   Number         0  rtx_lib.o(.bss.os.msgqueue.cb)
     .bss.os.msgqueue.cb$$Limit               0x20000074   Number         0  rtx_lib.o(.bss.os.msgqueue.cb)
     .bss.os.thread.cb$$Base                  0x200000c4   Number         0  rtx_lib.o(.bss.os.thread.cb)
@@ -1218,90 +1221,89 @@ Memory Map of the image
 
   Image Entry point : 0x000000d5
 
-  Load Region LR_1 (Base: 0x00000000, Size: 0x00001f34, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x00000b6c])
+  Load Region LR_1 (Base: 0x00000000, Size: 0x00001fcc, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x00000c04])
 
-    Execution Region ER_RO (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x00000b38, Max: 0xffffffff, ABSOLUTE)
+    Execution Region ER_RO (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x00000bd0, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x00000000   0x00000000   0x000000c0   Data   RO          210    RESET               startup_mkl25z4.o
-    0x000000c0   0x000000c0   0x00000000   Code   RO          697  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
-    0x000000c0   0x000000c0   0x00000004   Code   RO          708    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
-    0x000000c4   0x000000c4   0x00000004   Code   RO          711    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
-    0x000000c8   0x000000c8   0x00000000   Code   RO          713    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
-    0x000000c8   0x000000c8   0x00000000   Code   RO          715    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
-    0x000000c8   0x000000c8   0x00000008   Code   RO          716    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
-    0x000000d0   0x000000d0   0x00000000   Code   RO          718    .ARM.Collect$$$$0000000D  mc_p.l(entry10a.o)
-    0x000000d0   0x000000d0   0x00000000   Code   RO          720    .ARM.Collect$$$$0000000F  mc_p.l(entry11a.o)
-    0x000000d0   0x000000d0   0x00000004   Code   RO          709    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
-    0x000000d4   0x000000d4   0x00000028   Code   RO          212  * .text               startup_mkl25z4.o
-    0x000000fc   0x000000fc   0x000000a4   Code   RO          251    .text               RTX_CM0.lib(irq_cm0.o)
-    0x000001a0   0x000001a0   0x0000002c   Code   RO          700    .text               mc_p.l(uidiv.o)
-    0x000001cc   0x000001cc   0x00000024   Code   RO          722    .text               mc_p.l(init.o)
-    0x000001f0   0x000001f0   0x0000003a   Code   RO          732    .text               mc_p.l(__dczerorl.o)
+    0x00000000   0x00000000   0x000000c0   Data   RO          227    RESET               startup_mkl25z4.o
+    0x000000c0   0x000000c0   0x00000000   Code   RO          714  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
+    0x000000c0   0x000000c0   0x00000004   Code   RO          725    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
+    0x000000c4   0x000000c4   0x00000004   Code   RO          728    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
+    0x000000c8   0x000000c8   0x00000000   Code   RO          730    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
+    0x000000c8   0x000000c8   0x00000000   Code   RO          732    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
+    0x000000c8   0x000000c8   0x00000008   Code   RO          733    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
+    0x000000d0   0x000000d0   0x00000000   Code   RO          735    .ARM.Collect$$$$0000000D  mc_p.l(entry10a.o)
+    0x000000d0   0x000000d0   0x00000000   Code   RO          737    .ARM.Collect$$$$0000000F  mc_p.l(entry11a.o)
+    0x000000d0   0x000000d0   0x00000004   Code   RO          726    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
+    0x000000d4   0x000000d4   0x00000028   Code   RO          229  * .text               startup_mkl25z4.o
+    0x000000fc   0x000000fc   0x000000a4   Code   RO          268    .text               RTX_CM0.lib(irq_cm0.o)
+    0x000001a0   0x000001a0   0x0000002c   Code   RO          717    .text               mc_p.l(uidiv.o)
+    0x000001cc   0x000001cc   0x00000024   Code   RO          739    .text               mc_p.l(init.o)
+    0x000001f0   0x000001f0   0x0000003a   Code   RO          749    .text               mc_p.l(__dczerorl.o)
     0x0000022a   0x0000022a   0x00000002   PAD
-    0x0000022c   0x0000022c   0x0000000c   Code   RO          543    .text.OS_Tick_AcknowledgeIRQ  RTX_CM0.lib(os_systick.o)
-    0x00000238   0x00000238   0x00000080   Code   RO          323    .text.osRtxPendSV_Handler  RTX_CM0.lib(rtx_system.o)
-    0x000002b8   0x000002b8   0x00000038   Code   RO          356    .text.osRtxThreadBlock  RTX_CM0.lib(rtx_thread.o)
-    0x000002f0   0x000002f0   0x00000038   Code   RO          346    .text.osRtxThreadDelayTick  RTX_CM0.lib(rtx_thread.o)
-    0x00000328   0x00000328   0x00000050   Code   RO          354    .text.osRtxThreadDispatch  RTX_CM0.lib(rtx_thread.o)
-    0x00000378   0x00000378   0x0000002c   Code   RO          336    .text.osRtxThreadListPut  RTX_CM0.lib(rtx_thread.o)
-    0x000003a4   0x000003a4   0x00000018   Code   RO          342    .text.osRtxThreadListRemove  RTX_CM0.lib(rtx_thread.o)
-    0x000003bc   0x000003bc   0x00000018   Code   RO          344    .text.osRtxThreadReadyPut  RTX_CM0.lib(rtx_thread.o)
-    0x000003d4   0x000003d4   0x0000002c   Code   RO          352    .text.osRtxThreadStackCheck  RTX_CM0.lib(rtx_thread.o)
-    0x00000400   0x00000400   0x00000010   Code   RO          211    .ARM.__at_0x400     startup_mkl25z4.o
-    0x00000410   0x00000410   0x00000014   Code   RO          350    .text.osRtxThreadSwitch  RTX_CM0.lib(rtx_thread.o)
-    0x00000424   0x00000424   0x00000074   Code   RO          321    .text.osRtxTick_Handler  RTX_CM0.lib(rtx_system.o)
-    0x00000498   0x00000498   0x00000190   Code   RO          220    i.SystemCoreClockUpdate  system_mkl25z4.o
-    0x00000628   0x00000628   0x0000000c   Code   RO          221    i.SystemInit        system_mkl25z4.o
+    0x0000022c   0x0000022c   0x0000000c   Code   RO          560    .text.OS_Tick_AcknowledgeIRQ  RTX_CM0.lib(os_systick.o)
+    0x00000238   0x00000238   0x00000080   Code   RO          340    .text.osRtxPendSV_Handler  RTX_CM0.lib(rtx_system.o)
+    0x000002b8   0x000002b8   0x00000038   Code   RO          373    .text.osRtxThreadBlock  RTX_CM0.lib(rtx_thread.o)
+    0x000002f0   0x000002f0   0x00000038   Code   RO          363    .text.osRtxThreadDelayTick  RTX_CM0.lib(rtx_thread.o)
+    0x00000328   0x00000328   0x00000050   Code   RO          371    .text.osRtxThreadDispatch  RTX_CM0.lib(rtx_thread.o)
+    0x00000378   0x00000378   0x0000002c   Code   RO          353    .text.osRtxThreadListPut  RTX_CM0.lib(rtx_thread.o)
+    0x000003a4   0x000003a4   0x00000018   Code   RO          359    .text.osRtxThreadListRemove  RTX_CM0.lib(rtx_thread.o)
+    0x000003bc   0x000003bc   0x00000018   Code   RO          361    .text.osRtxThreadReadyPut  RTX_CM0.lib(rtx_thread.o)
+    0x000003d4   0x000003d4   0x0000002c   Code   RO          369    .text.osRtxThreadStackCheck  RTX_CM0.lib(rtx_thread.o)
+    0x00000400   0x00000400   0x00000010   Code   RO          228    .ARM.__at_0x400     startup_mkl25z4.o
+    0x00000410   0x00000410   0x00000014   Code   RO          367    .text.osRtxThreadSwitch  RTX_CM0.lib(rtx_thread.o)
+    0x00000424   0x00000424   0x00000074   Code   RO          338    .text.osRtxTick_Handler  RTX_CM0.lib(rtx_system.o)
+    0x00000498   0x00000498   0x00000190   Code   RO          237    i.SystemCoreClockUpdate  system_mkl25z4.o
+    0x00000628   0x00000628   0x0000000c   Code   RO          238    i.SystemInit        system_mkl25z4.o
     0x00000634   0x00000634   0x00000018   Code   RO            3    i.UART2_receive_poll  main.o
-    0x0000064c   0x0000064c   0x0000001c   Code   RO          199    i.__ARM_common_switch8  rtx_config.o
-    0x00000668   0x00000668   0x0000000e   Code   RO          726    i.__scatterload_copy  mc_p.l(handlers.o)
-    0x00000676   0x00000676   0x00000002   Code   RO          727    i.__scatterload_null  mc_p.l(handlers.o)
-    0x00000678   0x00000678   0x0000000e   Code   RO          728    i.__scatterload_zeroinit  mc_p.l(handlers.o)
+    0x0000064c   0x0000064c   0x0000001c   Code   RO          216    i.__ARM_common_switch8  rtx_config.o
+    0x00000668   0x00000668   0x0000000e   Code   RO          743    i.__scatterload_copy  mc_p.l(handlers.o)
+    0x00000676   0x00000676   0x00000002   Code   RO          744    i.__scatterload_null  mc_p.l(handlers.o)
+    0x00000678   0x00000678   0x0000000e   Code   RO          745    i.__scatterload_zeroinit  mc_p.l(handlers.o)
     0x00000686   0x00000686   0x00000002   PAD
-    0x00000688   0x00000688   0x00000024   Code   RO            6    i.clearRGB          main.o
-    0x000006ac   0x000006ac   0x00000014   Code   RO            7    i.fLeft             main.o
-    0x000006c0   0x000006c0   0x00000014   Code   RO            8    i.fRight            main.o
-    0x000006d4   0x000006d4   0x00000010   Code   RO            9    i.forward           main.o
-    0x000006e4   0x000006e4   0x0000008c   Code   RO           10    i.initLED           main.o
-    0x00000770   0x00000770   0x000000e0   Code   RO           11    i.initPWM           main.o
-    0x00000850   0x00000850   0x0000009c   Code   RO           12    i.initUART2         main.o
-    0x000008ec   0x000008ec   0x00000048   Code   RO           13    i.led_control       main.o
-    0x00000934   0x00000934   0x00000014   Code   RO           14    i.leftTurn          main.o
-    0x00000948   0x00000948   0x0000007c   Code   RO           15    i.main              main.o
-    0x000009c4   0x000009c4   0x00000020   Code   RO          178    i.osRtxErrorNotify  rtx_config.o
-    0x000009e4   0x000009e4   0x00000014   Code   RO           16    i.rightTurn         main.o
-    0x000009f8   0x000009f8   0x00000010   Code   RO           17    i.stop              main.o
-    0x00000a08   0x00000a08   0x00000064   Data   RO          148    .constdata          rtx_lib.o
-    0x00000a6c   0x00000a6c   0x000000a0   Data   RO          150    .rodata             rtx_lib.o
-    0x00000b0c   0x00000b0c   0x0000000b   Data   RO          310    .rodata.str1.4      RTX_CM0.lib(rtx_kernel.o)
-    0x00000b17   0x00000b17   0x00000001   PAD
-    0x00000b18   0x00000b18   0x00000020   Data   RO          724    Region$$Table       anon$$obj.o
+    0x00000688   0x00000688   0x00000020   Code   RO           98    i.fLeft             motor_control.o
+    0x000006a8   0x000006a8   0x00000020   Code   RO           99    i.fRight            motor_control.o
+    0x000006c8   0x000006c8   0x0000001c   Code   RO          100    i.forward           motor_control.o
+    0x000006e4   0x000006e4   0x0000008c   Code   RO            6    i.initLED           main.o
+    0x00000770   0x00000770   0x00000188   Code   RO          101    i.initPWM           motor_control.o
+    0x000008f8   0x000008f8   0x0000009c   Code   RO            7    i.initUART2         main.o
+    0x00000994   0x00000994   0x00000020   Code   RO          102    i.leftTurn          motor_control.o
+    0x000009b4   0x000009b4   0x00000078   Code   RO            9    i.main              main.o
+    0x00000a2c   0x00000a2c   0x00000020   Code   RO          195    i.osRtxErrorNotify  rtx_config.o
+    0x00000a4c   0x00000a4c   0x0000001c   Code   RO          103    i.reverse           motor_control.o
+    0x00000a68   0x00000a68   0x00000020   Code   RO          104    i.rightTurn         motor_control.o
+    0x00000a88   0x00000a88   0x00000018   Code   RO          105    i.stop              motor_control.o
+    0x00000aa0   0x00000aa0   0x00000064   Data   RO          165    .constdata          rtx_lib.o
+    0x00000b04   0x00000b04   0x000000a0   Data   RO          167    .rodata             rtx_lib.o
+    0x00000ba4   0x00000ba4   0x0000000b   Data   RO          327    .rodata.str1.4      RTX_CM0.lib(rtx_kernel.o)
+    0x00000baf   0x00000baf   0x00000001   PAD
+    0x00000bb0   0x00000bb0   0x00000020   Data   RO          741    Region$$Table       anon$$obj.o
 
 
-    Execution Region ER_RW (Exec base: 0x1ffff000, Load base: 0x00000b38, Size: 0x000013fc, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x00000034])
+    Execution Region ER_RW (Exec base: 0x1ffff000, Load base: 0x00000bd0, Size: 0x000013fc, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x00000034])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x1ffff000   COMPRESSED   0x00001040   Data   RW          143    .bss.os             rtx_lib.o
-    0x20000040   COMPRESSED   0x00000034   Data   RW          144    .bss.os.msgqueue.cb  rtx_lib.o
-    0x20000074   COMPRESSED   0x00000050   Data   RW          145    .bss.os.msgqueue.mem  rtx_lib.o
-    0x200000c4   COMPRESSED   0x00000088   Data   RW          146    .bss.os.thread.cb   rtx_lib.o
+    0x1ffff000   COMPRESSED   0x00001040   Data   RW          160    .bss.os             rtx_lib.o
+    0x20000040   COMPRESSED   0x00000034   Data   RW          161    .bss.os.msgqueue.cb  rtx_lib.o
+    0x20000074   COMPRESSED   0x00000050   Data   RW          162    .bss.os.msgqueue.mem  rtx_lib.o
+    0x200000c4   COMPRESSED   0x00000088   Data   RW          163    .bss.os.thread.cb   rtx_lib.o
     0x2000014c   COMPRESSED   0x00000004   PAD
-    0x20000150   COMPRESSED   0x00000200   Data   RW          147    .bss.os.thread.stack  rtx_lib.o
-    0x20000350   COMPRESSED   0x00000001   Data   RW           18    .data               main.o
+    0x20000150   COMPRESSED   0x00000200   Data   RW          164    .bss.os.thread.stack  rtx_lib.o
+    0x20000350   COMPRESSED   0x00000001   Data   RW           10    .data               main.o
     0x20000351   COMPRESSED   0x00000003   PAD
-    0x20000354   COMPRESSED   0x00000004   Data   RW          222    .data               system_mkl25z4.o
-    0x20000358   COMPRESSED   0x000000a4   Data   RW          311    .data.os            RTX_CM0.lib(rtx_kernel.o)
+    0x20000354   COMPRESSED   0x00000004   Data   RW          239    .data               system_mkl25z4.o
+    0x20000358   COMPRESSED   0x000000a4   Data   RW          328    .data.os            RTX_CM0.lib(rtx_kernel.o)
 
 
-    Execution Region ER_ZI (Exec base: 0x200003fc, Load base: 0x00000b6c, Size: 0x00000104, Max: 0xffffffff, ABSOLUTE)
+    Execution Region ER_ZI (Exec base: 0x200003fc, Load base: 0x00000c04, Size: 0x00000104, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x200003fc   0x00000b6c   0x00000004   PAD
-    0x20000400        -       0x00000100   Zero   RW          208    STACK               startup_mkl25z4.o
+    0x200003fc   0x00000c04   0x00000004   PAD
+    0x20000400        -       0x00000100   Zero   RW          225    STACK               startup_mkl25z4.o
 
 
 ==============================================================================
@@ -1311,14 +1313,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       888        100          0          1          0      14522   main.o
-        60          8          0          0          0        603   rtx_config.o
-         0          0        260       4940          0       9274   rtx_lib.o
-        56         30        192          0        256        852   startup_mkl25z4.o
-       412         42          0          4          0       1495   system_mkl25z4.o
+       440         38          0          1          0      10492   main.o
+       600         78          0          0          0       3597   motor_control.o
+        60          8          0          0          0        655   rtx_config.o
+         0          0        260       4940          0       9190   rtx_lib.o
+        56         30        192          0        256        956   startup_mkl25z4.o
+       412         42          0          4          0       1647   system_mkl25z4.o
 
     ----------------------------------------------------------------------
-      1416        180        484       4952        256      26746   Object Totals
+      1568        196        484       4952        256      26537   Object Totals
          0          0         32          0          0          0   (incl. Generated)
          0          0          0          7          0          0   (incl. Padding)
 
@@ -1365,15 +1368,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      2376        254        496       5116        260      80595   Grand Totals
-      2376        254        496         52        260      80595   ELF Image Totals (compressed)
-      2376        254        496         52          0          0   ROM Totals
+      2528        270        496       5116        260      80430   Grand Totals
+      2528        270        496         52        260      80430   ELF Image Totals (compressed)
+      2528        270        496         52          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                 2872 (   2.80kB)
+    Total RO  Size (Code + RO Data)                 3024 (   2.95kB)
     Total RW  Size (RW Data + ZI Data)              5376 (   5.25kB)
-    Total ROM Size (Code + RO Data + RW Data)       2924 (   2.86kB)
+    Total ROM Size (Code + RO Data + RW Data)       3076 (   3.00kB)
 
 ==============================================================================
 
