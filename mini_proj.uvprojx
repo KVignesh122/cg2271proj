@@ -387,6 +387,16 @@
               <FileType>1</FileType>
               <FilePath>.\main.c</FilePath>
             </File>
+            <File>
+              <FileName>Motor_Control.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Motor_Control.h</FilePath>
+            </File>
+            <File>
+              <FileName>Motor_Control.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Motor_Control.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
