@@ -383,9 +383,13 @@
           <GroupName>Source Group 1</GroupName>
           <Files>
             <File>
-              <FileName>main.c</FileName>
+              <FileName>ultrasound.c</FileName>
               <FileType>1</FileType>
+<<<<<<< Updated upstream
               <FilePath>.\main.c</FilePath>
+=======
+              <FilePath>.\ultrasound.c</FilePath>
+>>>>>>> Stashed changes
             </File>
           </Files>
         </Group>
