@@ -11,3 +11,9 @@
 .\objects\main.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
 .\objects\main.o: C:\Users\Joshua\AppData\Local\Arm\Packs\Keil\Kinetis_KLxx_DFP\1.15.0\Device\Include\MKL25Z4.h
 .\objects\main.o: Motor_Control.h
+.\objects\main.o: LED_Control.h
+.\objects\main.o: myUART.h
+.\objects\main.o: C:\Users\Joshua\AppData\Local\Arm\Packs\Keil\Kinetis_KLxx_DFP\1.15.0\Device\Include\MKL25Z4.h
+.\objects\main.o: myUltrasound.h
+.\objects\main.o: Audio_Control.h
+.\objects\main.o: C:\Users\Joshua\AppData\Local\Arm\Packs\Keil\Kinetis_KLxx_DFP\1.15.0\Device\Include\MKL25Z4.h

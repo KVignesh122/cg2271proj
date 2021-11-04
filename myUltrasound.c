@@ -1,30 +1,16 @@
 #include "MKL25Z4.h" 
+#include "Motor_Control.h"
+#include "cmsis_os2.h"
 #define ECHO		1
 #define TRIGGER	2
-#define LED 4
 #define MASK(x) (1 << (x))
 unsigned int counter = 0;
 volatile int intFlag = 0;
-
-static void delay(volatile uint32_t nof) {
-  while(nof!=0) {
-    __asm("NOP");
-    nof--;
-  }
-}
+static int end = 0;
 
 void initUltrasound(void) {
 	SIM->SCGC5 |= (SIM_SCGC5_PORTA_MASK);
 	
-	//LED CODE
-	PORTA->PCR[LED] &= ~PORT_PCR_MUX_MASK;
-	PORTA->PCR[LED] = PORT_PCR_MUX(1);
-	
-	PORTA->PCR[LED] &= ~PORT_PCR_MUX_MASK;
-	PORTA->PCR[LED] = PORT_PCR_MUX(1);
-	
-	PTA->PDDR |= MASK(LED);
-	//LED CODE END
 	
 	
 	PORTA->PCR[TRIGGER] &= ~PORT_PCR_MUX_MASK;
@@ -50,9 +36,44 @@ void initUltrasound(void) {
 void PORTA_IRQHandler(void) {
 	NVIC_ClearPendingIRQ(PORTA_IRQn);
 	if ((PORTA->ISFR & MASK(ECHO)) && counter < 0x400) { //Ensure the wave received was only short amount of time of delay
-		PTA->PSOR |= MASK(LED);
-	} else {
-		PTA->PCOR |= MASK(LED);
+		stop();
+		leftTurn();
+		osDelay(800);
+		stop();
+		forward();
+		osDelay(2000);
+		stop();
+		rightTurn();
+		osDelay(800);
+		stop();
+		forward();
+		osDelay(2000);
+		stop();
+		rightTurn();
+		osDelay(800);
+		stop();
+		forward();
+		osDelay(2000);
+		stop();
+		rightTurn();
+		osDelay(800);
+		stop();
+		forward();
+		osDelay(2000);
+		stop();
+		rightTurn();
+		osDelay(800);
+		stop();
+		forward();
+		osDelay(2000);
+		stop();
+		leftTurn();
+		osDelay(800);
+		stop();
+		forward();
+		end = 1;
+	} else if ((PORTA->ISFR & MASK(ECHO)) && counter < 0x400 && end == 1) {
+		stop();
 	}
 	intFlag = 1;
 	PORTA->ISFR = 0xffffffff;
@@ -70,11 +91,12 @@ void wait_sensor(void){
 	counter = 0;
 }
 
-int main(void) {
+void self_drive(void) {
 initUltrasound();
 	while (1) {
+		forward();
 		PTA->PSOR |= MASK(TRIGGER);
-		delay(0x2000);
+		osDelay(1);
 		PTA->PCOR |= MASK(TRIGGER);
 		wait_sensor();
 	}

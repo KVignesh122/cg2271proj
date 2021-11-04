@@ -7,146 +7,192 @@
 #include "cmsis_os2.h"
 #include "MKL25Z4.h"                    // Device header
 #include "Motor_Control.h"
-#define RED_LED			18
-#define GREEN_LED		19
-#define BLUE_LED		1
-#define MASK(val, places) 	((val) << (places))
+#include "LED_Control.h"
+#include "myUART.h"
+#include "myUltrasound.h"
+#include "Audio_Control.h"
+#define MASK(val, places) ((val) << (places))
 
-#define BAUD_RATE 9600
-#define UART_TX_PORTE22 22
-#define UART_RX_PORTE23 23
-#define UART_INT_PRIO 128
  
 /*----------------------------------------------------------------------------
  * Application main thread
  *---------------------------------------------------------------------------*/
  uint8_t rx_data;
  
- void initUART2(uint32_t baud_rate) {
-	uint32_t divisor, bus_clock;
-	
-	SIM->SCGC4 |= SIM_SCGC4_UART2_MASK;
-	SIM->SCGC5 |= SIM_SCGC5_PORTE_MASK;
-	
-	PORTE->PCR[UART_TX_PORTE22] &= ~PORT_PCR_MUX_MASK;
-	PORTE->PCR[UART_TX_PORTE22] |= PORT_PCR_MUX(4);
-	
-	PORTE->PCR[UART_RX_PORTE23] &= ~PORT_PCR_MUX_MASK;
-	PORTE->PCR[UART_RX_PORTE23] |= PORT_PCR_MUX(4);
-	
-	UART2->C2 &= ~((UART_C2_TE_MASK) | (UART_C2_RE_MASK));
-	
-	bus_clock = DEFAULT_SYSTEM_CLOCK / 2;
-	divisor = bus_clock / (baud_rate * 16);
-	UART2->BDH = UART_BDH_SBR(divisor >> 8);
-	UART2->BDL = UART_BDL_SBR(divisor);
-	
-	UART2->C1 = 0;
-	UART2->S2 = 0;
-	UART2->C3 = 0;
-	
-	UART2->C2 |= ((UART_C2_TE_MASK) | (UART_C2_RE_MASK));
-}
- 
- typedef enum {
-  green,
-  red,
-  blue
-} color_t;
- 
- void clearRGB() {
-	PTB->PDOR |= (MASK(1, RED_LED) | MASK(1, GREEN_LED));
-	PTD->PDOR |= MASK(1, BLUE_LED);
-}
+osThreadId_t motorThreadID;
+osThreadId_t brainThreadID;
+osThreadId_t LEDThreadID;
+osThreadId_t musicThreadID;
 
-static void led_control(color_t color) {
-	clearRGB();
-	switch (color) {
-		case green:
-			PTB->PDOR = ~MASK(1, GREEN_LED);
-			break;
-		case red:
-			PTB->PDOR = ~MASK(1, RED_LED);
-			break;
-		case blue:
-			PTD->PDOR = ~MASK(1, BLUE_LED);
-			break;
-		default:
-			clearRGB();
+osEventFlagsId_t instructionFlag;
+osEventFlagsId_t LEDControlFlag;
+osEventFlagsId_t MusicControlFlag;
+ 
+ const osThreadAttr_t highPriority = {
+	.priority = osPriorityHigh
+};
+
+const osThreadAttr_t aboveNormalPriority = {
+	.priority = osPriorityAboveNormal
+};
+
+void UART2_IRQHandler(void) {
+	NVIC_ClearPendingIRQ(UART2_IRQn);
+	if (UART2->S1 & UART_S1_RDRF_MASK) {
+		rx_data = (UART2->D);
+		osEventFlagsSet(instructionFlag, 0x01U);
+	}
+	if (UART2->S1 & (UART_S1_OR_MASK | UART_S1_NF_MASK | UART_S1_FE_MASK | UART_S1_PF_MASK)) {
+		uint8_t temp = UART2->D;
 	}
 }
 
+void brain (void *argument) {
+	for (;;) {
+		osEventFlagsWait(instructionFlag, 0x01U, osFlagsWaitAll, osWaitForever);
+		
+		/** Read rx_data and set other thread flags */
+		
+		// Movement command
+		if (rx_data & 0b00010000) {
+			osThreadFlagsSet(motorThreadID, 0x1FU);
+			osEventFlagsSet(MusicControlFlag, 0x2U);
+			
+			// Stop movement command
+			if (rx_data & 0b01111000){
+				osEventFlagsSet(LEDControlFlag, 0x2U);
+				osEventFlagsClear(LEDControlFlag, 0x4U);
+			}
+			
+			// Movement in any direction
+			else {
+				osEventFlagsSet(LEDControlFlag, 0x4U);
+				osEventFlagsClear(LEDControlFlag, 0x2U);
+			}
+		}
+		
+		// Connected
+		else if (rx_data & 0b00000001) {
+			osEventFlagsSet(LEDControlFlag, 0x1U);
+			osEventFlagsSet(MusicControlFlag, 0x1U);
+		}
+		
+		// Finished
+		else if (rx_data & 0b00000100) {
+			osEventFlagsClear(MusicControlFlag, 0x3U);
+			osEventFlagsSet(MusicControlFlag, 0x4U);
+		}
+	}
+}
 
-void initLED(void)
-{
-	// Enable Clock to PORTB and PORTD
-	SIM->SCGC5 |= ((SIM_SCGC5_PORTB_MASK) | (SIM_SCGC5_PORTD_MASK));
-	
-	// Configure MUX settings to make all 3 pins GPIO
-	PORTB->PCR[RED_LED] &= ~PORT_PCR_MUX_MASK;
-	PORTB->PCR[RED_LED] |= PORT_PCR_MUX(1);
-	
-	PORTB->PCR[GREEN_LED] &= ~PORT_PCR_MUX_MASK;
-	PORTB->PCR[GREEN_LED] |= PORT_PCR_MUX(1);
-	
-	PORTD->PCR[BLUE_LED] &= ~PORT_PCR_MUX_MASK;
-	PORTD->PCR[BLUE_LED] |= PORT_PCR_MUX(1);
-	
-	// Set Data Direction Registers for PortB and PortD
-	PTB->PDDR |= (MASK(1, RED_LED) | MASK(1, GREEN_LED));
-	PTD->PDDR |= MASK(1, BLUE_LED);
-}
- 
-void app_main (void *argument) {
- 
-  // ...
-  for (;;) {}
-}
-
-uint8_t UART2_receive_poll(void) {
-	while (!(UART2->S1 & UART_S1_RDRF_MASK));
-	return (UART2->D);
-}
- 
-int main (void) {
- 
-  // System Initialization
-  SystemCoreClockUpdate();
-	initLED();
-	initUART2(BAUD_RATE);
-	initPWM();
-//  // ...
-// 
-//  osKernelInitialize();                 // Initialize CMSIS-RTOS
-//  osThreadNew(app_main, NULL, NULL);    // Create application main thread
-//  osKernelStart();                      // Start thread execution
-//  for (;;) {}
+void music(void *argument) {
 	while(1) {
-      rx_data = UART2_receive_poll();
+		unsigned int instructions = osEventFlagsWait(MusicControlFlag, 0x7U, osFlagsWaitAny | osFlagsNoClear, osWaitForever);
+		if (instructions == 0b001) {
+			playStart();
+			osDelay(500);
+			osEventFlagsClear(MusicControlFlag, 0x1U);
+			osEventFlagsSet(MusicControlFlag, 0x2U);
+		}
+		else if (instructions == 0b010) {
+			playMain();
+		}
+		else if (instructions == 0b100) {
+			playCelebrate();	
+		}
+	}
+}
+
+void LED(void *argument) {
+	for (;;) {
+		unsigned int instructions = osEventFlagsWait(LEDControlFlag, 0x7U, osFlagsWaitAny | osFlagsNoClear, osWaitForever);
+		
+		// Connected
+		if (instructions == 0b001) {
+			led_start();
+			osDelay(500);
+			osEventFlagsClear(LEDControlFlag, 0x1U);
+			osEventFlagsSet(LEDControlFlag, 0x2U);
+		}
+		
+		// Stationary
+		else if  (instructions == 0b010) {
+			led_stationary();
+		}
+		
+		// Moving
+		else if (instructions == 0b100) {
+			led_moving();
+		}
+	}
+}
+ 
+void motors(void *argument) {
+	while(1) {
           /*
            Perform necessary if-else checks to compare rx_data with expected values.
            Take appropriate action if any expected value is received
            */
-			if (rx_data == 0x10) { //forward
+			osThreadFlagsWait(0x01FU, osFlagsWaitAny, osWaitForever);
+			if (rx_data == 0x10) { //forward 0b00010000
 				forward();
-			}
-			if (rx_data == 0x12) { //backward
+			} 
+			
+			else if (rx_data == 0x12) { //backward 0b00010010
 				reverse();
-			}
-			if (rx_data == 0x14) { //left 90d
+			} 
+			
+			else if (rx_data == 0x14) { //left 90d 0b00010100
 				leftTurn();
-			}
-			if (rx_data == 0x16) { //left 90d
+			} 
+			
+			else if (rx_data == 0x16) { //left 90d 0b00010110
 				rightTurn();
-			}
-			if (rx_data == 0x18) { //left 90d
+			} 
+			
+			else if (rx_data == 0x18) { //left 90d 0b00011000
 				fLeft();
-			}
-			if (rx_data == 0x1A) { //left 90d
+			} 
+			
+			else if (rx_data == 0x1A) { //left 90d 0b00011001
 				fRight();
-			}
-			if (rx_data == 0x1E) { //left 90d
+			} 
+			
+			else if (rx_data == 0x1E) { //left 90d 0b00011110
 				stop();
 			}
+			
+			else if (rx_data == 0x20) { //need set proper value
+				self_drive();
+			}
 	}
+}
+
+int main (void) {
+	// System Initialization
+	SystemCoreClockUpdate();
+	
+	// Initialize CMSIS-RTOS
+	osKernelInitialize();
+	
+	// Initialize thread and event Flags
+	instructionFlag = osEventFlagsNew(NULL);
+	LEDControlFlag = osEventFlagsNew(NULL);
+	MusicControlFlag = osEventFlagsNew(NULL);
+
+	// Initialize registers
+	initPWM();
+	initUART2(BAUD_RATE);
+	initLED();
+	initBuzzer();
+
+	// Create new threads
+	LEDThreadID = osThreadNew(LED, NULL, NULL);
+  brainThreadID = osThreadNew(brain, NULL, &highPriority);
+	motorThreadID = osThreadNew(motors, NULL, &aboveNormalPriority);
+	musicThreadID = osThreadNew(music, NULL,NULL);
+
+	// Start thread execution
+	osKernelStart();                     
+	for (;;) {}
 }

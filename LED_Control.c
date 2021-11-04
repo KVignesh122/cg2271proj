@@ -1,4 +1,5 @@
 #include "MKL25Z4.h"
+#include "cmsis_os2.h"
 #define GREEN_LED_1 11 // PortC Pin 7
 #define GREEN_LED_2 10 // PortC Pin 0
 #define GREEN_LED_3 6  // PortC Pin 3
@@ -77,26 +78,40 @@ void led_red_moving() {
 	delay(0x80000);  //to change to osDelay
 }
 
-void led_green_moving(){
-	PTC->PSOR |= MASK(GREEN_LED_1);
-	delay(0x80000);
-	PTC->PSOR |= MASK(GREEN_LED_2);
-	delay(0x80000);
-	PTC->PSOR |= MASK(GREEN_LED_3);
-	delay(0x80000);
-	PTC->PSOR |= MASK(GREEN_LED_4);
-	delay(0x80000);
-	PTC->PSOR |= MASK(GREEN_LED_5);
-	delay(0x80000);
-	PTC->PSOR |= MASK(GREEN_LED_6);
-	delay(0x80000);
-	PTC->PSOR |= MASK(GREEN_LED_7);
-	delay(0x80000);
-	PTC->PSOR |= MASK(GREEN_LED_8);
-	delay(0x80000);
+void red_toggle() {
+	PTC->PTOR |= MASK(RED_LED);
 }
 
-void led_green_stationary(){
+void green_moving(int count){
+	switch(count) {
+		case 0:
+			PTC->PSOR |= MASK(GREEN_LED_1);
+			break;
+		case 1:
+			PTC->PSOR |= MASK(GREEN_LED_2);
+			break;
+		case 2:
+			PTC->PSOR |= MASK(GREEN_LED_3);
+			break;
+		case 3:
+			PTC->PSOR |= MASK(GREEN_LED_4);
+			break;
+		case 4:
+			PTC->PSOR |= MASK(GREEN_LED_5);
+			break;
+		case 5:
+			PTC->PSOR |= MASK(GREEN_LED_6);
+			break;
+		case 6:
+			PTC->PSOR |= MASK(GREEN_LED_7);
+			break;
+		case 7:
+			PTC->PSOR |= MASK(GREEN_LED_8);
+			break;
+	}
+}
+
+void green_on(){
 	PTC->PSOR |= MASK(GREEN_LED_1);
 	PTC->PSOR |= MASK(GREEN_LED_2);
 	PTC->PSOR |= MASK(GREEN_LED_3);
@@ -108,7 +123,7 @@ void led_green_stationary(){
 }
 
 
-void led_green_off(){
+void green_off(){
 	PTC->PCOR |= MASK(GREEN_LED_1);
 	PTC->PCOR |= MASK(GREEN_LED_2);
 	PTC->PCOR |= MASK(GREEN_LED_3);
@@ -119,17 +134,31 @@ void led_green_off(){
 	PTC->PCOR |= MASK(GREEN_LED_8);
 }
 
-int main(void)
-{
-	initLED();
-	SystemCoreClockUpdate();
-	while(1)
-	{
-		led_green_moving();
-		led_green_off();
-		//led_green_stationary();
-		led_red_moving();
-	}
+void led_start(){
+	green_on();
+	osDelay(500);	
+	green_off();
+	osDelay(500);	
+	green_on();
+	osDelay(500);	
+	green_off();
+	osDelay(500);
+}
+
+void led_moving(){
+	static int count = 0;
+	green_off();
+	red_toggle();
+	green_moving(count);
+	osDelay(500);
+	count++;
+	count %= 8;
+}
+
+void led_stationary(){
+	green_on();
+	red_toggle();
+	osDelay(250);
 }
 
 

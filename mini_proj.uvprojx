@@ -402,6 +402,41 @@
               <FileType>1</FileType>
               <FilePath>.\myUltrasound.c</FilePath>
             </File>
+            <File>
+              <FileName>LED_Control.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\LED_Control.c</FilePath>
+            </File>
+            <File>
+              <FileName>LED_Control.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\LED_Control.h</FilePath>
+            </File>
+            <File>
+              <FileName>myUART.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\myUART.c</FilePath>
+            </File>
+            <File>
+              <FileName>myUART.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\myUART.h</FilePath>
+            </File>
+            <File>
+              <FileName>myUltrasound.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\myUltrasound.h</FilePath>
+            </File>
+            <File>
+              <FileName>Audio_Control.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Audio_Control.c</FilePath>
+            </File>
+            <File>
+              <FileName>Audio_Control.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Audio_Control.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
