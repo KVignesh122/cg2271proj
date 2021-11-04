@@ -383,13 +383,9 @@
           <GroupName>Source Group 1</GroupName>
           <Files>
             <File>
-              <FileName>ultrasound.c</FileName>
+              <FileName>main.c</FileName>
               <FileType>1</FileType>
-<<<<<<< Updated upstream
               <FilePath>.\main.c</FilePath>
-=======
-              <FilePath>.\ultrasound.c</FilePath>
->>>>>>> Stashed changes
             </File>
             <File>
               <FileName>Motor_Control.h</FileName>
@@ -400,6 +396,11 @@
               <FileName>Motor_Control.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Motor_Control.c</FilePath>
+            </File>
+            <File>
+              <FileName>myUltrasound.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\myUltrasound.c</FilePath>
             </File>
           </Files>
         </Group>
