@@ -5,11 +5,14 @@
 #define TXD2 17
 
 // Replace with your network credentials
-const char* ssid = "Vignesh S20";
-const char* password = "test1234";
+//const char* ssid = "Vignesh S20";
+//const char* password = "test1234";
 
-//const char* ssid = "Josh Lee's Phone";
-//const char* password = "bananananana";
+//const char* ssid = "Redmi Note 9S_1993";
+//const char* password = "Lyz1999/2";
+
+const char* ssid = "Josh Lee's Phone";
+const char* password = "bananananana";
 
 // Set web server port number to 80
 WiFiServer server(80);
@@ -31,15 +34,23 @@ unsigned long previousTime = 0;
 const long timeoutTime = 2000;
 int wait30 = 30000; // time to reconnect when connection is lost.
 
-// This is your Static IP
-IPAddress local_IP(192, 168, 17, 42); // Vignesh
-//IPAddress local_IP(192, 168, 184, 171); // Josh
-// Gateway IP address
-IPAddress gateway(192, 168, 17, 53); // Vignesh
-//IPAddress gateway(192, 168, 184, 235); // Josh
+// Vignesh
+//IPAddress local_IP(192, 168, 223, 220);
+//IPAddress gateway(192, 168, 223, 205);
+// Josh
+IPAddress local_IP(192, 168, 104, 117);
+IPAddress gateway(192, 168, 104, 1);
 IPAddress subnet(255, 255, 255, 0);
 IPAddress primaryDNS(8, 8, 8, 8);
 IPAddress secondaryDNS(8, 8, 4, 4); 
+
+//// This is your Static IP
+//IPAddress local_IP(192, 168, 169, 42);
+//// Gateway IP address
+//IPAddress gateway(192, 168, 169, 126);
+//IPAddress subnet(255, 255, 255, 0);
+//IPAddress primaryDNS(8, 8, 8, 8);
+//IPAddress secondaryDNS(8, 8, 4, 4); 
 
 void setup() {
   Serial.begin(115200);
@@ -177,12 +188,17 @@ void loop() {
   if(req.indexOf("startConnection") != -1) {
     digitalWrite(output26, HIGH);
     response = "establishing connection";
-    Serial2.write(0x00);    
+    Serial2.write(0x01);    
+  }
+  if(req.indexOf("runFinished") != -1) {
+    digitalWrite(output26, HIGH);
+    response = "finished!! :)";
+    Serial2.write(0x04);    
   }
   if(req.indexOf("beginSelfDrive") != -1) {
     digitalWrite(output26, HIGH);
     response = "self driving started";
-    Serial2.write(0x08);    
+    Serial2.write(0x02);    
   }
   /*
        if (req.indexOf("on12") != -1) {digitalWrite(LED12, HIGH); estado = "LED12 ON";}

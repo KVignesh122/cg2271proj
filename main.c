@@ -11,22 +11,26 @@
 #include "myUART.h"
 #include "myUltrasound.h"
 #include "Audio_Control.h"
-#define MASK(val, places) ((val) << (places))
+#define MASK(x) (1 << (x))
 
  
 /*----------------------------------------------------------------------------
  * Application main thread
  *---------------------------------------------------------------------------*/
- uint8_t rx_data;
+volatile unsigned int rx_data = 0x0U;
+volatile unsigned int counter = 0;
+volatile unsigned int noObstacle = 1;
  
 osThreadId_t motorThreadID;
 osThreadId_t brainThreadID;
 osThreadId_t LEDThreadID;
 osThreadId_t musicThreadID;
+osThreadId_t SelfDriveID;;
 
 osEventFlagsId_t instructionFlag;
 osEventFlagsId_t LEDControlFlag;
 osEventFlagsId_t MusicControlFlag;
+osEventFlagsId_t SelfDriveControlFlag;
  
  const osThreadAttr_t highPriority = {
 	.priority = osPriorityHigh
@@ -34,6 +38,10 @@ osEventFlagsId_t MusicControlFlag;
 
 const osThreadAttr_t aboveNormalPriority = {
 	.priority = osPriorityAboveNormal
+};
+
+const osThreadAttr_t realTime = {
+	.priority = osPriorityRealtime
 };
 
 void UART2_IRQHandler(void) {
@@ -47,10 +55,39 @@ void UART2_IRQHandler(void) {
 	}
 }
 
+void PORTA_IRQHandler(void) {
+	NVIC_ClearPendingIRQ(PORTA_IRQn);
+	if ((PORTA->ISFR & MASK(ECHO)) && counter < 0x400) { //Ensure the wave received was only short amount of time of delay
+		noObstacle = 0;
+		NVIC_DisableIRQ(PORTA_IRQn);
+	}
+	counter = 0x7D00;
+	PORTA->ISFR = 0xffffffff;
+}
+
+void self_drive (void *argument) {
+	osEventFlagsWait(SelfDriveControlFlag, 0x2U, osFlagsWaitAll, osWaitForever);
+	while (1) {
+		if (noObstacle) {
+			counter = 0;
+			forward();
+			PTA->PSOR |= MASK(TRIGGER);
+			osDelay(1);
+			PTA->PCOR |= MASK(TRIGGER);
+			while (counter < 0x7D00) {
+				counter++;
+			}
+		} else {
+			avoidObstacle();
+			noObstacle = 1;
+		}
+	}
+}
+
+
 void brain (void *argument) {
 	for (;;) {
 		osEventFlagsWait(instructionFlag, 0x01U, osFlagsWaitAll, osWaitForever);
-		
 		/** Read rx_data and set other thread flags */
 		
 		// Movement command
@@ -58,11 +95,11 @@ void brain (void *argument) {
 			osThreadFlagsSet(motorThreadID, 0x1FU);
 			osEventFlagsSet(MusicControlFlag, 0x2U);
 			
-			// Stop movement command
-			if (rx_data & 0b00011110){
+			 //Stop movement command
+			if (rx_data == 0b00011110){
 				osEventFlagsSet(LEDControlFlag, 0x2U);
 				osEventFlagsClear(LEDControlFlag, 0x4U);
-			}
+			} 
 			
 			// Movement in any direction
 			else {
@@ -71,19 +108,26 @@ void brain (void *argument) {
 			}
 		}
 		
+		//Self-Driving
+		else if (rx_data == 0b00000010) {
+			NVIC_EnableIRQ(PORTA_IRQn);
+			osEventFlagsSet(SelfDriveControlFlag, 0x2U);
+		}
+		
 		// Connected
-		else if (rx_data & 0b00000001) {
+		else if (rx_data == 0b00000001) {
 			osEventFlagsSet(LEDControlFlag, 0x1U);
 			osEventFlagsSet(MusicControlFlag, 0x1U);
 		}
 		
 		// Finished
-		else if (rx_data & 0b00000100) {
+		else if (rx_data == 0b00000100) {
 			osEventFlagsClear(MusicControlFlag, 0x3U);
 			osEventFlagsSet(MusicControlFlag, 0x4U);
 		}
 	}
 }
+
 
 void music(void *argument) {
 	while(1) {
@@ -115,12 +159,12 @@ void LED(void *argument) {
 			osEventFlagsSet(LEDControlFlag, 0x2U);
 		}
 		
-		// Stationary
+		// stationary
 		else if  (instructions == 0b010) {
 			led_stationary();
 		}
 		
-		// Moving
+		// moving
 		else if (instructions == 0b100) {
 			led_moving();
 		}
@@ -133,7 +177,7 @@ void motors(void *argument) {
            Perform necessary if-else checks to compare rx_data with expected values.
            Take appropriate action if any expected value is received
            */
-			osThreadFlagsWait(0x01FU, osFlagsWaitAny, osWaitForever);
+			osThreadFlagsWait(0x1FU, osFlagsWaitAny, osWaitForever);
 			if (rx_data == 0x10) { //forward 0b00010000
 				forward();
 			} 
@@ -143,27 +187,23 @@ void motors(void *argument) {
 			} 
 			
 			else if (rx_data == 0x14) { //left 90d 0b00010100
-				leftTurn();
-			} 
-			
-			else if (rx_data == 0x16) { //left 90d 0b00010110
 				rightTurn();
 			} 
 			
-			else if (rx_data == 0x18) { //left 90d 0b00011000
-				fLeft();
+			else if (rx_data == 0x16) { //left 90d 0b00010110
+				leftTurn();
 			} 
 			
-			else if (rx_data == 0x1A) { //left 90d 0b00011001
+			else if (rx_data == 0x18) { //left 90d 0b00011000
 				fRight();
 			} 
 			
-			else if (rx_data == 0x1E) { //left 90d 0b00011110
-				stop();
-			}
+			else if (rx_data == 0x1A) { //left 90d 0b00011001
+				fLeft();
+			} 
 			
-			else if (rx_data == 0x0) { //need set proper value
-				self_drive();
+			else if (rx_data == 0x1E) { //stop 0b00011110
+				stop();
 			}
 	}
 }
@@ -179,18 +219,21 @@ int main (void) {
 	instructionFlag = osEventFlagsNew(NULL);
 	LEDControlFlag = osEventFlagsNew(NULL);
 	MusicControlFlag = osEventFlagsNew(NULL);
+	SelfDriveControlFlag = osEventFlagsNew(NULL);
 
 	// Initialize registers
 	initPWM();
 	initUART2(BAUD_RATE);
 	initLED();
 	initBuzzer();
+	initUltrasound();
 
 	// Create new threads
 	LEDThreadID = osThreadNew(LED, NULL, NULL);
-  brainThreadID = osThreadNew(brain, NULL, &highPriority);
+  brainThreadID = osThreadNew(brain, NULL, &realTime);
 	motorThreadID = osThreadNew(motors, NULL, &aboveNormalPriority);
 	musicThreadID = osThreadNew(music, NULL,NULL);
+	SelfDriveID = osThreadNew(self_drive, NULL, &highPriority);
 
 	// Start thread execution
 	osKernelStart();                     

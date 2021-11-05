@@ -8,7 +8,7 @@
 #define GREEN_LED_6 3  // PortC Pin 6
 #define GREEN_LED_7 0  // PortC Pin 10
 #define GREEN_LED_8 7  // PortC Pin 11
-#define RED_LED 1      // portC Pin 1
+#define RED_LED 2    // portC Pin 1
 #define MASK(x) (1 << (x))
 
 void initLED() {
@@ -53,6 +53,16 @@ void initLED() {
 	PTC->PDDR |= MASK(GREEN_LED_7);
 	PTC->PDDR |= MASK(GREEN_LED_8);
 	PTC->PDDR |= MASK(RED_LED);	
+	
+	PTC->PCOR |= MASK(GREEN_LED_1);
+	PTC->PCOR |= MASK(GREEN_LED_2);
+	PTC->PCOR |= MASK(GREEN_LED_3);
+	PTC->PCOR |= MASK(GREEN_LED_4);
+	PTC->PCOR |= MASK(GREEN_LED_5);
+	PTC->PCOR |= MASK(GREEN_LED_6);
+	PTC->PCOR |= MASK(GREEN_LED_7);
+	PTC->PCOR |= MASK(GREEN_LED_8);
+	PTC->PCOR |= MASK(RED_LED);
 }
 
 
@@ -89,6 +99,10 @@ void green_moving(int count){
 	}
 }
 
+void red_off() {
+	PTC->PCOR |= MASK(RED_LED);
+}
+
 void green_on(){
 	PTC->PSOR |= MASK(GREEN_LED_1);
 	PTC->PSOR |= MASK(GREEN_LED_2);
@@ -113,6 +127,7 @@ void green_off(){
 }
 
 void led_start(){
+	red_off();
 	green_on();
 	osDelay(500);	
 	green_off();

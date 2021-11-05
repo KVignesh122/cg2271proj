@@ -9,5 +9,6 @@ void leftTurn(void);
 void rightTurn(void);
 void fRight(void);
 void fLeft(void);
+void avoidObstacle(void);
 
 #endif
