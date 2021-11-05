@@ -57,7 +57,7 @@ void UART2_IRQHandler(void) {
 
 void PORTA_IRQHandler(void) {
 	NVIC_ClearPendingIRQ(PORTA_IRQn);
-	if ((PORTA->ISFR & MASK(ECHO)) && counter < 0x400) { //Ensure the wave received was only short amount of time of delay
+	if ((PORTA->ISFR & MASK(ECHO)) && counter < 0x400 && counter > 0) { //Ensure the wave received was only short amount of time of delay
 		noObstacle = 0;
 		NVIC_DisableIRQ(PORTA_IRQn);
 	}
