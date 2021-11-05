@@ -11,14 +11,6 @@
 #define RED_LED 1      // portC Pin 1
 #define MASK(x) (1 << (x))
 
-
-static void delay(volatile uint32_t nof) {
-  while(nof!=0) {
-    __asm("NOP");
-    nof--;
-  }
-}
-
 void initLED() {
 	// Enable Clock to PORTB and PORTD
 	SIM->SCGC5 |= (SIM_SCGC5_PORTC_MASK);
@@ -63,20 +55,6 @@ void initLED() {
 	PTC->PDDR |= MASK(RED_LED);	
 }
 
-
-void led_red_stopped() {
-	PTC->PSOR |= MASK(RED_LED);
-	delay(0x80000);  //to change to osDelay
-	PTC->PCOR |= MASK(RED_LED);
-	delay(0x80000);  //to change to osDelay
-}
-
-void led_red_moving() {
-	PTC->PSOR |= MASK(RED_LED);
-	delay(0x80000);  //to change to osDelay
-	PTC->PCOR |= MASK(RED_LED);
-	delay(0x80000);  //to change to osDelay
-}
 
 void red_toggle() {
 	PTC->PTOR |= MASK(RED_LED);

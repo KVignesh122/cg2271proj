@@ -72,8 +72,6 @@ Section Cross References
     led_control.o(i.led_moving) refers to led_control.o(i.green_moving) for green_moving
     led_control.o(i.led_moving) refers to rtx_delay.o(.text.osDelay) for osDelay
     led_control.o(i.led_moving) refers to led_control.o(.data) for count
-    led_control.o(i.led_red_moving) refers to led_control.o(i.delay) for delay
-    led_control.o(i.led_red_stopped) refers to led_control.o(i.delay) for delay
     led_control.o(i.led_start) refers to led_control.o(i.green_on) for green_on
     led_control.o(i.led_start) refers to rtx_delay.o(.text.osDelay) for osDelay
     led_control.o(i.led_start) refers to led_control.o(i.green_off) for green_off
@@ -738,9 +736,6 @@ Removing Unused input sections from the image.
     Removing myultrasound.o(.revsh_text), (4 bytes).
     Removing led_control.o(.rev16_text), (4 bytes).
     Removing led_control.o(.revsh_text), (4 bytes).
-    Removing led_control.o(i.delay), (20 bytes).
-    Removing led_control.o(i.led_red_moving), (48 bytes).
-    Removing led_control.o(i.led_red_stopped), (48 bytes).
     Removing myuart.o(.rev16_text), (4 bytes).
     Removing myuart.o(.revsh_text), (4 bytes).
     Removing audio_control.o(.rev16_text), (4 bytes).
@@ -1094,7 +1089,7 @@ Removing Unused input sections from the image.
     Removing rtx_msgqueue.o(.text.svcRtxMessageQueueDelete), (112 bytes).
     Removing rtx_msgqueue.o(.ARM.exidx.text.svcRtxMessageQueueDelete), (8 bytes).
 
-363 unused section(s) (total 8339 bytes) removed from the image.
+360 unused section(s) (total 8223 bytes) removed from the image.
 
 ==============================================================================
 
@@ -1614,7 +1609,7 @@ Image Symbol Table
     osRtxIdleThread                          0x00002b51   Thumb Code     4  rtx_config.o(i.osRtxIdleThread)
     pauseTune                                0x00002b55   Thumb Code    38  audio_control.o(i.pauseTune)
     playCelebrate                            0x00002b89   Thumb Code   200  audio_control.o(i.playCelebrate)
-    playMain                                 0x00002c6d   Thumb Code   126  audio_control.o(i.playMain)
+    playMain                                 0x00002c6d   Thumb Code   128  audio_control.o(i.playMain)
     playStart                                0x00002d05   Thumb Code   118  audio_control.o(i.playStart)
     red_toggle                               0x00002d95   Thumb Code    14  led_control.o(i.red_toggle)
     reverse                                  0x00002da9   Thumb Code    20  motor_control.o(i.reverse)
@@ -1665,187 +1660,187 @@ Memory Map of the image
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x00000000   0x00000000   0x000000c0   Data   RO          450    RESET               startup_mkl25z4.o
-    0x000000c0   0x000000c0   0x00000000   Code   RO          995  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
-    0x000000c0   0x000000c0   0x00000004   Code   RO         1014    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
-    0x000000c4   0x000000c4   0x00000004   Code   RO         1017    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
-    0x000000c8   0x000000c8   0x00000000   Code   RO         1019    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
-    0x000000c8   0x000000c8   0x00000000   Code   RO         1021    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
-    0x000000c8   0x000000c8   0x00000008   Code   RO         1022    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
-    0x000000d0   0x000000d0   0x00000000   Code   RO         1024    .ARM.Collect$$$$0000000D  mc_p.l(entry10a.o)
-    0x000000d0   0x000000d0   0x00000000   Code   RO         1026    .ARM.Collect$$$$0000000F  mc_p.l(entry11a.o)
-    0x000000d0   0x000000d0   0x00000004   Code   RO         1015    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
-    0x000000d4   0x000000d4   0x00000028   Code   RO          452  * .text               startup_mkl25z4.o
-    0x000000fc   0x000000fc   0x000000a4   Code   RO          747    .text               RTX_CM0.lib(irq_cm0.o)
-    0x000001a0   0x000001a0   0x0000002c   Code   RO          998    .text               mc_p.l(uidiv.o)
-    0x000001cc   0x000001cc   0x00000028   Code   RO         1000    .text               mc_p.l(idiv.o)
-    0x000001f4   0x000001f4   0x00000024   Code   RO         1002    .text               mc_p.l(memcpya.o)
-    0x00000218   0x00000218   0x00000024   Code   RO         1004    .text               mc_p.l(memseta.o)
-    0x0000023c   0x0000023c   0x000000d0   Code   RO         1008    .text               mf_p.l(dmul.o)
-    0x0000030c   0x0000030c   0x00000028   Code   RO         1010    .text               mf_p.l(dflti.o)
-    0x00000334   0x00000334   0x00000048   Code   RO         1012    .text               mf_p.l(dfixi.o)
-    0x0000037c   0x0000037c   0x00000022   Code   RO         1028    .text               mc_p.l(llushr.o)
-    0x0000039e   0x0000039e   0x00000000   Code   RO         1030    .text               mc_p.l(iusefp.o)
+    0x00000000   0x00000000   0x000000c0   Data   RO          433    RESET               startup_mkl25z4.o
+    0x000000c0   0x000000c0   0x00000000   Code   RO          978  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
+    0x000000c0   0x000000c0   0x00000004   Code   RO          997    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
+    0x000000c4   0x000000c4   0x00000004   Code   RO         1000    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
+    0x000000c8   0x000000c8   0x00000000   Code   RO         1002    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
+    0x000000c8   0x000000c8   0x00000000   Code   RO         1004    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
+    0x000000c8   0x000000c8   0x00000008   Code   RO         1005    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
+    0x000000d0   0x000000d0   0x00000000   Code   RO         1007    .ARM.Collect$$$$0000000D  mc_p.l(entry10a.o)
+    0x000000d0   0x000000d0   0x00000000   Code   RO         1009    .ARM.Collect$$$$0000000F  mc_p.l(entry11a.o)
+    0x000000d0   0x000000d0   0x00000004   Code   RO          998    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
+    0x000000d4   0x000000d4   0x00000028   Code   RO          435  * .text               startup_mkl25z4.o
+    0x000000fc   0x000000fc   0x000000a4   Code   RO          730    .text               RTX_CM0.lib(irq_cm0.o)
+    0x000001a0   0x000001a0   0x0000002c   Code   RO          981    .text               mc_p.l(uidiv.o)
+    0x000001cc   0x000001cc   0x00000028   Code   RO          983    .text               mc_p.l(idiv.o)
+    0x000001f4   0x000001f4   0x00000024   Code   RO          985    .text               mc_p.l(memcpya.o)
+    0x00000218   0x00000218   0x00000024   Code   RO          987    .text               mc_p.l(memseta.o)
+    0x0000023c   0x0000023c   0x000000d0   Code   RO          991    .text               mf_p.l(dmul.o)
+    0x0000030c   0x0000030c   0x00000028   Code   RO          993    .text               mf_p.l(dflti.o)
+    0x00000334   0x00000334   0x00000048   Code   RO          995    .text               mf_p.l(dfixi.o)
+    0x0000037c   0x0000037c   0x00000022   Code   RO         1011    .text               mc_p.l(llushr.o)
+    0x0000039e   0x0000039e   0x00000000   Code   RO         1013    .text               mc_p.l(iusefp.o)
     0x0000039e   0x0000039e   0x00000002   PAD
-    0x000003a0   0x000003a0   0x00000024   Code   RO         1035    .text               mc_p.l(init.o)
-    0x000003c4   0x000003c4   0x00000020   Code   RO         1037    .text               mc_p.l(llshl.o)
-    0x000003e4   0x000003e4   0x0000000c   Code   RO          917    .text.OS_Tick_AcknowledgeIRQ  RTX_CM0.lib(os_systick.o)
-    0x000003f0   0x000003f0   0x00000006   Code   RO          919    .text.OS_Tick_GetIRQn  RTX_CM0.lib(os_systick.o)
-    0x000003f6   0x000003f6   0x00000002   Code   RO          491    .text.osRtxKernelPreInit  RTX_CM0.lib(rtx_kernel.o)
-    0x000003f8   0x000003f8   0x00000006   Code   RO          568    .text.osRtxThreadRegPtr  RTX_CM0.lib(rtx_thread.o)
-    0x000003fe   0x000003fe   0x00000002   Code   RO         1042    i.__scatterload_null  mc_p.l(handlers.o)
-    0x00000400   0x00000400   0x00000010   Code   RO          451    .ARM.__at_0x400     startup_mkl25z4.o
-    0x00000410   0x00000410   0x000000be   Code   RO         1031    .text               mf_p.l(depilogue.o)
-    0x000004ce   0x000004ce   0x00000056   Code   RO         1047    .text               mc_p.l(__dczerorl2.o)
-    0x00000524   0x00000524   0x0000004e   Code   RO          728    .text.EventFlagsCheck  RTX_CM0.lib(rtx_evflags.o)
-    0x00000572   0x00000572   0x0000004c   Code   RO          979    .text.MessageQueueGet  RTX_CM0.lib(rtx_msgqueue.o)
-    0x000005be   0x000005be   0x00000062   Code   RO          973    .text.MessageQueuePut  RTX_CM0.lib(rtx_msgqueue.o)
-    0x00000620   0x00000620   0x0000001e   Code   RO          971    .text.MessageQueueRemove  RTX_CM0.lib(rtx_msgqueue.o)
+    0x000003a0   0x000003a0   0x00000024   Code   RO         1018    .text               mc_p.l(init.o)
+    0x000003c4   0x000003c4   0x00000020   Code   RO         1020    .text               mc_p.l(llshl.o)
+    0x000003e4   0x000003e4   0x0000000c   Code   RO          900    .text.OS_Tick_AcknowledgeIRQ  RTX_CM0.lib(os_systick.o)
+    0x000003f0   0x000003f0   0x00000006   Code   RO          902    .text.OS_Tick_GetIRQn  RTX_CM0.lib(os_systick.o)
+    0x000003f6   0x000003f6   0x00000002   Code   RO          474    .text.osRtxKernelPreInit  RTX_CM0.lib(rtx_kernel.o)
+    0x000003f8   0x000003f8   0x00000006   Code   RO          551    .text.osRtxThreadRegPtr  RTX_CM0.lib(rtx_thread.o)
+    0x000003fe   0x000003fe   0x00000002   Code   RO         1025    i.__scatterload_null  mc_p.l(handlers.o)
+    0x00000400   0x00000400   0x00000010   Code   RO          434    .ARM.__at_0x400     startup_mkl25z4.o
+    0x00000410   0x00000410   0x000000be   Code   RO         1014    .text               mf_p.l(depilogue.o)
+    0x000004ce   0x000004ce   0x00000056   Code   RO         1030    .text               mc_p.l(__dczerorl2.o)
+    0x00000524   0x00000524   0x0000004e   Code   RO          711    .text.EventFlagsCheck  RTX_CM0.lib(rtx_evflags.o)
+    0x00000572   0x00000572   0x0000004c   Code   RO          962    .text.MessageQueueGet  RTX_CM0.lib(rtx_msgqueue.o)
+    0x000005be   0x000005be   0x00000062   Code   RO          956    .text.MessageQueuePut  RTX_CM0.lib(rtx_msgqueue.o)
+    0x00000620   0x00000620   0x0000001e   Code   RO          954    .text.MessageQueueRemove  RTX_CM0.lib(rtx_msgqueue.o)
     0x0000063e   0x0000063e   0x00000002   PAD
-    0x00000640   0x00000640   0x0000002c   Code   RO          913    .text.OS_Tick_Enable  RTX_CM0.lib(os_systick.o)
-    0x0000066c   0x0000066c   0x0000004c   Code   RO          911    .text.OS_Tick_Setup  RTX_CM0.lib(os_systick.o)
-    0x000006b8   0x000006b8   0x0000004e   Code   RO          636    .text.ThreadFlagsCheck  RTX_CM0.lib(rtx_thread.o)
+    0x00000640   0x00000640   0x0000002c   Code   RO          896    .text.OS_Tick_Enable  RTX_CM0.lib(os_systick.o)
+    0x0000066c   0x0000066c   0x0000004c   Code   RO          894    .text.OS_Tick_Setup  RTX_CM0.lib(os_systick.o)
+    0x000006b8   0x000006b8   0x0000004e   Code   RO          619    .text.ThreadFlagsCheck  RTX_CM0.lib(rtx_thread.o)
     0x00000706   0x00000706   0x00000002   PAD
-    0x00000708   0x00000708   0x0000004c   Code   RO          768    .text.TimerInsert   RTX_CM0.lib(rtx_timer.o)
-    0x00000754   0x00000754   0x00000028   Code   RO          689    .text.osDelay       RTX_CM0.lib(rtx_delay.o)
-    0x0000077c   0x0000077c   0x00000024   Code   RO          712    .text.osEventFlagsClear  RTX_CM0.lib(rtx_evflags.o)
-    0x000007a0   0x000007a0   0x00000024   Code   RO          706    .text.osEventFlagsNew  RTX_CM0.lib(rtx_evflags.o)
-    0x000007c4   0x000007c4   0x00000050   Code   RO          710    .text.osEventFlagsSet  RTX_CM0.lib(rtx_evflags.o)
-    0x00000814   0x00000814   0x00000044   Code   RO          720    .text.osEventFlagsWait  RTX_CM0.lib(rtx_evflags.o)
-    0x00000858   0x00000858   0x00000028   Code   RO          493    .text.osKernelInitialize  RTX_CM0.lib(rtx_kernel.o)
-    0x00000880   0x00000880   0x00000024   Code   RO          503    .text.osKernelStart  RTX_CM0.lib(rtx_kernel.o)
-    0x000008a4   0x000008a4   0x00000074   Code   RO          945    .text.osMessageQueueGet  RTX_CM0.lib(rtx_msgqueue.o)
-    0x00000918   0x00000918   0x00000024   Code   RO          939    .text.osMessageQueueNew  RTX_CM0.lib(rtx_msgqueue.o)
-    0x0000093c   0x0000093c   0x00000078   Code   RO          943    .text.osMessageQueuePut  RTX_CM0.lib(rtx_msgqueue.o)
-    0x000009b4   0x000009b4   0x00000034   Code   RO          726    .text.osRtxEventFlagsPostProcess  RTX_CM0.lib(rtx_evflags.o)
-    0x000009e8   0x000009e8   0x0000007c   Code   RO          830    .text.osRtxMemoryAlloc  RTX_CM0.lib(rtx_memory.o)
-    0x00000a64   0x00000a64   0x0000004e   Code   RO          832    .text.osRtxMemoryFree  RTX_CM0.lib(rtx_memory.o)
-    0x00000ab2   0x00000ab2   0x00000032   Code   RO          828    .text.osRtxMemoryInit  RTX_CM0.lib(rtx_memory.o)
-    0x00000ae4   0x00000ae4   0x0000002e   Code   RO          845    .text.osRtxMemoryPoolAlloc  RTX_CM0.lib(rtx_mempool.o)
-    0x00000b12   0x00000b12   0x0000003a   Code   RO          847    .text.osRtxMemoryPoolFree  RTX_CM0.lib(rtx_mempool.o)
-    0x00000b4c   0x00000b4c   0x0000003e   Code   RO          843    .text.osRtxMemoryPoolInit  RTX_CM0.lib(rtx_mempool.o)
-    0x00000b8a   0x00000b8a   0x000000bc   Code   RO          969    .text.osRtxMessageQueuePostProcess  RTX_CM0.lib(rtx_msgqueue.o)
-    0x00000c46   0x00000c46   0x00000044   Code   RO          793    .text.osRtxMutexOwnerRelease  RTX_CM0.lib(rtx_mutex.o)
+    0x00000708   0x00000708   0x0000004c   Code   RO          751    .text.TimerInsert   RTX_CM0.lib(rtx_timer.o)
+    0x00000754   0x00000754   0x00000028   Code   RO          672    .text.osDelay       RTX_CM0.lib(rtx_delay.o)
+    0x0000077c   0x0000077c   0x00000024   Code   RO          695    .text.osEventFlagsClear  RTX_CM0.lib(rtx_evflags.o)
+    0x000007a0   0x000007a0   0x00000024   Code   RO          689    .text.osEventFlagsNew  RTX_CM0.lib(rtx_evflags.o)
+    0x000007c4   0x000007c4   0x00000050   Code   RO          693    .text.osEventFlagsSet  RTX_CM0.lib(rtx_evflags.o)
+    0x00000814   0x00000814   0x00000044   Code   RO          703    .text.osEventFlagsWait  RTX_CM0.lib(rtx_evflags.o)
+    0x00000858   0x00000858   0x00000028   Code   RO          476    .text.osKernelInitialize  RTX_CM0.lib(rtx_kernel.o)
+    0x00000880   0x00000880   0x00000024   Code   RO          486    .text.osKernelStart  RTX_CM0.lib(rtx_kernel.o)
+    0x000008a4   0x000008a4   0x00000074   Code   RO          928    .text.osMessageQueueGet  RTX_CM0.lib(rtx_msgqueue.o)
+    0x00000918   0x00000918   0x00000024   Code   RO          922    .text.osMessageQueueNew  RTX_CM0.lib(rtx_msgqueue.o)
+    0x0000093c   0x0000093c   0x00000078   Code   RO          926    .text.osMessageQueuePut  RTX_CM0.lib(rtx_msgqueue.o)
+    0x000009b4   0x000009b4   0x00000034   Code   RO          709    .text.osRtxEventFlagsPostProcess  RTX_CM0.lib(rtx_evflags.o)
+    0x000009e8   0x000009e8   0x0000007c   Code   RO          813    .text.osRtxMemoryAlloc  RTX_CM0.lib(rtx_memory.o)
+    0x00000a64   0x00000a64   0x0000004e   Code   RO          815    .text.osRtxMemoryFree  RTX_CM0.lib(rtx_memory.o)
+    0x00000ab2   0x00000ab2   0x00000032   Code   RO          811    .text.osRtxMemoryInit  RTX_CM0.lib(rtx_memory.o)
+    0x00000ae4   0x00000ae4   0x0000002e   Code   RO          828    .text.osRtxMemoryPoolAlloc  RTX_CM0.lib(rtx_mempool.o)
+    0x00000b12   0x00000b12   0x0000003a   Code   RO          830    .text.osRtxMemoryPoolFree  RTX_CM0.lib(rtx_mempool.o)
+    0x00000b4c   0x00000b4c   0x0000003e   Code   RO          826    .text.osRtxMemoryPoolInit  RTX_CM0.lib(rtx_mempool.o)
+    0x00000b8a   0x00000b8a   0x000000bc   Code   RO          952    .text.osRtxMessageQueuePostProcess  RTX_CM0.lib(rtx_msgqueue.o)
+    0x00000c46   0x00000c46   0x00000044   Code   RO          776    .text.osRtxMutexOwnerRelease  RTX_CM0.lib(rtx_mutex.o)
     0x00000c8a   0x00000c8a   0x00000002   PAD
-    0x00000c8c   0x00000c8c   0x00000080   Code   RO          898    .text.osRtxPendSV_Handler  RTX_CM0.lib(rtx_system.o)
-    0x00000d0c   0x00000d0c   0x0000006c   Code   RO          900    .text.osRtxPostProcess  RTX_CM0.lib(rtx_system.o)
-    0x00000d78   0x00000d78   0x00000038   Code   RO          576    .text.osRtxThreadBlock  RTX_CM0.lib(rtx_thread.o)
-    0x00000db0   0x00000db0   0x00000080   Code   RO          584    .text.osRtxThreadDelayInsert  RTX_CM0.lib(rtx_thread.o)
-    0x00000e30   0x00000e30   0x00000044   Code   RO          580    .text.osRtxThreadDelayRemove  RTX_CM0.lib(rtx_thread.o)
-    0x00000e74   0x00000e74   0x00000038   Code   RO          566    .text.osRtxThreadDelayTick  RTX_CM0.lib(rtx_thread.o)
-    0x00000eac   0x00000eac   0x00000050   Code   RO          574    .text.osRtxThreadDispatch  RTX_CM0.lib(rtx_thread.o)
-    0x00000efc   0x00000efc   0x00000054   Code   RO          660    .text.osRtxThreadFree  RTX_CM0.lib(rtx_thread.o)
-    0x00000f50   0x00000f50   0x00000014   Code   RO          558    .text.osRtxThreadListGet  RTX_CM0.lib(rtx_thread.o)
-    0x00000f64   0x00000f64   0x0000002c   Code   RO          556    .text.osRtxThreadListPut  RTX_CM0.lib(rtx_thread.o)
-    0x00000f90   0x00000f90   0x00000018   Code   RO          562    .text.osRtxThreadListRemove  RTX_CM0.lib(rtx_thread.o)
-    0x00000fa8   0x00000fa8   0x00000026   Code   RO          634    .text.osRtxThreadPostProcess  RTX_CM0.lib(rtx_thread.o)
+    0x00000c8c   0x00000c8c   0x00000080   Code   RO          881    .text.osRtxPendSV_Handler  RTX_CM0.lib(rtx_system.o)
+    0x00000d0c   0x00000d0c   0x0000006c   Code   RO          883    .text.osRtxPostProcess  RTX_CM0.lib(rtx_system.o)
+    0x00000d78   0x00000d78   0x00000038   Code   RO          559    .text.osRtxThreadBlock  RTX_CM0.lib(rtx_thread.o)
+    0x00000db0   0x00000db0   0x00000080   Code   RO          567    .text.osRtxThreadDelayInsert  RTX_CM0.lib(rtx_thread.o)
+    0x00000e30   0x00000e30   0x00000044   Code   RO          563    .text.osRtxThreadDelayRemove  RTX_CM0.lib(rtx_thread.o)
+    0x00000e74   0x00000e74   0x00000038   Code   RO          549    .text.osRtxThreadDelayTick  RTX_CM0.lib(rtx_thread.o)
+    0x00000eac   0x00000eac   0x00000050   Code   RO          557    .text.osRtxThreadDispatch  RTX_CM0.lib(rtx_thread.o)
+    0x00000efc   0x00000efc   0x00000054   Code   RO          643    .text.osRtxThreadFree  RTX_CM0.lib(rtx_thread.o)
+    0x00000f50   0x00000f50   0x00000014   Code   RO          541    .text.osRtxThreadListGet  RTX_CM0.lib(rtx_thread.o)
+    0x00000f64   0x00000f64   0x0000002c   Code   RO          539    .text.osRtxThreadListPut  RTX_CM0.lib(rtx_thread.o)
+    0x00000f90   0x00000f90   0x00000018   Code   RO          545    .text.osRtxThreadListRemove  RTX_CM0.lib(rtx_thread.o)
+    0x00000fa8   0x00000fa8   0x00000026   Code   RO          617    .text.osRtxThreadPostProcess  RTX_CM0.lib(rtx_thread.o)
     0x00000fce   0x00000fce   0x00000002   PAD
-    0x00000fd0   0x00000fd0   0x00000018   Code   RO          564    .text.osRtxThreadReadyPut  RTX_CM0.lib(rtx_thread.o)
-    0x00000fe8   0x00000fe8   0x0000002c   Code   RO          572    .text.osRtxThreadStackCheck  RTX_CM0.lib(rtx_thread.o)
-    0x00001014   0x00001014   0x00000040   Code   RO          586    .text.osRtxThreadStartup  RTX_CM0.lib(rtx_thread.o)
-    0x00001054   0x00001054   0x00000014   Code   RO          570    .text.osRtxThreadSwitch  RTX_CM0.lib(rtx_thread.o)
-    0x00001068   0x00001068   0x0000003c   Code   RO          582    .text.osRtxThreadWaitEnter  RTX_CM0.lib(rtx_thread.o)
-    0x000010a4   0x000010a4   0x00000022   Code   RO          578    .text.osRtxThreadWaitExit  RTX_CM0.lib(rtx_thread.o)
+    0x00000fd0   0x00000fd0   0x00000018   Code   RO          547    .text.osRtxThreadReadyPut  RTX_CM0.lib(rtx_thread.o)
+    0x00000fe8   0x00000fe8   0x0000002c   Code   RO          555    .text.osRtxThreadStackCheck  RTX_CM0.lib(rtx_thread.o)
+    0x00001014   0x00001014   0x00000040   Code   RO          569    .text.osRtxThreadStartup  RTX_CM0.lib(rtx_thread.o)
+    0x00001054   0x00001054   0x00000014   Code   RO          553    .text.osRtxThreadSwitch  RTX_CM0.lib(rtx_thread.o)
+    0x00001068   0x00001068   0x0000003c   Code   RO          565    .text.osRtxThreadWaitEnter  RTX_CM0.lib(rtx_thread.o)
+    0x000010a4   0x000010a4   0x00000022   Code   RO          561    .text.osRtxThreadWaitExit  RTX_CM0.lib(rtx_thread.o)
     0x000010c6   0x000010c6   0x00000002   PAD
-    0x000010c8   0x000010c8   0x00000074   Code   RO          896    .text.osRtxTick_Handler  RTX_CM0.lib(rtx_system.o)
-    0x0000113c   0x0000113c   0x0000003c   Code   RO          752    .text.osRtxTimerThread  RTX_CM0.lib(rtx_timer.o)
-    0x00001178   0x00001178   0x00000060   Code   RO          754    .text.osRtxTimerTick  RTX_CM0.lib(rtx_timer.o)
-    0x000011d8   0x000011d8   0x0000000c   Code   RO          618    .text.osThreadExit  RTX_CM0.lib(rtx_thread.o)
-    0x000011e4   0x000011e4   0x00000058   Code   RO          626    .text.osThreadFlagsSet  RTX_CM0.lib(rtx_thread.o)
-    0x0000123c   0x0000123c   0x00000028   Code   RO          632    .text.osThreadFlagsWait  RTX_CM0.lib(rtx_thread.o)
-    0x00001264   0x00001264   0x00000024   Code   RO          590    .text.osThreadNew   RTX_CM0.lib(rtx_thread.o)
-    0x00001288   0x00001288   0x00000012   Code   RO          693    .text.svcRtxDelay   RTX_CM0.lib(rtx_delay.o)
-    0x0000129a   0x0000129a   0x00000032   Code   RO          714    .text.svcRtxEventFlagsClear  RTX_CM0.lib(rtx_evflags.o)
-    0x000012cc   0x000012cc   0x00000074   Code   RO          724    .text.svcRtxEventFlagsNew  RTX_CM0.lib(rtx_evflags.o)
-    0x00001340   0x00001340   0x0000007c   Code   RO          732    .text.svcRtxEventFlagsSet  RTX_CM0.lib(rtx_evflags.o)
-    0x000013bc   0x000013bc   0x00000064   Code   RO          734    .text.svcRtxEventFlagsWait  RTX_CM0.lib(rtx_evflags.o)
-    0x00001420   0x00001420   0x00000148   Code   RO          531    .text.svcRtxKernelInitialize  RTX_CM0.lib(rtx_kernel.o)
-    0x00001568   0x00001568   0x00000084   Code   RO          533    .text.svcRtxKernelStart  RTX_CM0.lib(rtx_kernel.o)
-    0x000015ec   0x000015ec   0x000000e8   Code   RO          981    .text.svcRtxMessageQueueGet  RTX_CM0.lib(rtx_msgqueue.o)
-    0x000016d4   0x000016d4   0x000001e4   Code   RO          967    .text.svcRtxMessageQueueNew  RTX_CM0.lib(rtx_msgqueue.o)
-    0x000018b8   0x000018b8   0x000000bc   Code   RO          977    .text.svcRtxMessageQueuePut  RTX_CM0.lib(rtx_msgqueue.o)
-    0x00001974   0x00001974   0x0000006c   Code   RO          664    .text.svcRtxThreadExit  RTX_CM0.lib(rtx_thread.o)
-    0x000019e0   0x000019e0   0x0000006c   Code   RO          672    .text.svcRtxThreadFlagsSet  RTX_CM0.lib(rtx_thread.o)
-    0x00001a4c   0x00001a4c   0x00000050   Code   RO          678    .text.svcRtxThreadFlagsWait  RTX_CM0.lib(rtx_thread.o)
-    0x00001a9c   0x00001a9c   0x000001ec   Code   RO          588    .text.svcRtxThreadNew  RTX_CM0.lib(rtx_thread.o)
+    0x000010c8   0x000010c8   0x00000074   Code   RO          879    .text.osRtxTick_Handler  RTX_CM0.lib(rtx_system.o)
+    0x0000113c   0x0000113c   0x0000003c   Code   RO          735    .text.osRtxTimerThread  RTX_CM0.lib(rtx_timer.o)
+    0x00001178   0x00001178   0x00000060   Code   RO          737    .text.osRtxTimerTick  RTX_CM0.lib(rtx_timer.o)
+    0x000011d8   0x000011d8   0x0000000c   Code   RO          601    .text.osThreadExit  RTX_CM0.lib(rtx_thread.o)
+    0x000011e4   0x000011e4   0x00000058   Code   RO          609    .text.osThreadFlagsSet  RTX_CM0.lib(rtx_thread.o)
+    0x0000123c   0x0000123c   0x00000028   Code   RO          615    .text.osThreadFlagsWait  RTX_CM0.lib(rtx_thread.o)
+    0x00001264   0x00001264   0x00000024   Code   RO          573    .text.osThreadNew   RTX_CM0.lib(rtx_thread.o)
+    0x00001288   0x00001288   0x00000012   Code   RO          676    .text.svcRtxDelay   RTX_CM0.lib(rtx_delay.o)
+    0x0000129a   0x0000129a   0x00000032   Code   RO          697    .text.svcRtxEventFlagsClear  RTX_CM0.lib(rtx_evflags.o)
+    0x000012cc   0x000012cc   0x00000074   Code   RO          707    .text.svcRtxEventFlagsNew  RTX_CM0.lib(rtx_evflags.o)
+    0x00001340   0x00001340   0x0000007c   Code   RO          715    .text.svcRtxEventFlagsSet  RTX_CM0.lib(rtx_evflags.o)
+    0x000013bc   0x000013bc   0x00000064   Code   RO          717    .text.svcRtxEventFlagsWait  RTX_CM0.lib(rtx_evflags.o)
+    0x00001420   0x00001420   0x00000148   Code   RO          514    .text.svcRtxKernelInitialize  RTX_CM0.lib(rtx_kernel.o)
+    0x00001568   0x00001568   0x00000084   Code   RO          516    .text.svcRtxKernelStart  RTX_CM0.lib(rtx_kernel.o)
+    0x000015ec   0x000015ec   0x000000e8   Code   RO          964    .text.svcRtxMessageQueueGet  RTX_CM0.lib(rtx_msgqueue.o)
+    0x000016d4   0x000016d4   0x000001e4   Code   RO          950    .text.svcRtxMessageQueueNew  RTX_CM0.lib(rtx_msgqueue.o)
+    0x000018b8   0x000018b8   0x000000bc   Code   RO          960    .text.svcRtxMessageQueuePut  RTX_CM0.lib(rtx_msgqueue.o)
+    0x00001974   0x00001974   0x0000006c   Code   RO          647    .text.svcRtxThreadExit  RTX_CM0.lib(rtx_thread.o)
+    0x000019e0   0x000019e0   0x0000006c   Code   RO          655    .text.svcRtxThreadFlagsSet  RTX_CM0.lib(rtx_thread.o)
+    0x00001a4c   0x00001a4c   0x00000050   Code   RO          661    .text.svcRtxThreadFlagsWait  RTX_CM0.lib(rtx_thread.o)
+    0x00001a9c   0x00001a9c   0x000001ec   Code   RO          571    .text.svcRtxThreadNew  RTX_CM0.lib(rtx_thread.o)
     0x00001c88   0x00001c88   0x00000054   Code   RO            3    i.LED               main.o
     0x00001cdc   0x00001cdc   0x00000120   Code   RO          171    i.PORTA_IRQHandler  myultrasound.o
-    0x00001dfc   0x00001dfc   0x00000190   Code   RO          460    i.SystemCoreClockUpdate  system_mkl25z4.o
-    0x00001f8c   0x00001f8c   0x0000000c   Code   RO          461    i.SystemInit        system_mkl25z4.o
+    0x00001dfc   0x00001dfc   0x00000190   Code   RO          443    i.SystemCoreClockUpdate  system_mkl25z4.o
+    0x00001f8c   0x00001f8c   0x0000000c   Code   RO          444    i.SystemInit        system_mkl25z4.o
     0x00001f98   0x00001f98   0x00000058   Code   RO            4    i.UART2_IRQHandler  main.o
-    0x00001ff0   0x00001ff0   0x0000002e   Code   RO         1033    i.__ARM_clz         mf_p.l(depilogue.o)
-    0x0000201e   0x0000201e   0x0000001c   Code   RO          300    i.__ARM_common_switch8  led_control.o
+    0x00001ff0   0x00001ff0   0x0000002e   Code   RO         1016    i.__ARM_clz         mf_p.l(depilogue.o)
+    0x0000201e   0x0000201e   0x0000001c   Code   RO          283    i.__ARM_common_switch8  led_control.o
     0x0000203a   0x0000203a   0x00000002   PAD
     0x0000203c   0x0000203c   0x00000018   Code   RO          172    i.__NVIC_ClearPendingIRQ  myultrasound.o
     0x00002054   0x00002054   0x00000078   Code   RO          173    i.__NVIC_SetPriority  myultrasound.o
-    0x000020cc   0x000020cc   0x00000078   Code   RO          307    i.__NVIC_SetPriority  myuart.o
-    0x00002144   0x00002144   0x0000000e   Code   RO         1041    i.__scatterload_copy  mc_p.l(handlers.o)
-    0x00002152   0x00002152   0x0000000e   Code   RO         1043    i.__scatterload_zeroinit  mc_p.l(handlers.o)
+    0x000020cc   0x000020cc   0x00000078   Code   RO          290    i.__NVIC_SetPriority  myuart.o
+    0x00002144   0x00002144   0x0000000e   Code   RO         1024    i.__scatterload_copy  mc_p.l(handlers.o)
+    0x00002152   0x00002152   0x0000000e   Code   RO         1026    i.__scatterload_zeroinit  mc_p.l(handlers.o)
     0x00002160   0x00002160   0x000000c4   Code   RO            5    i.brain             main.o
     0x00002224   0x00002224   0x00000020   Code   RO          106    i.fLeft             motor_control.o
     0x00002244   0x00002244   0x00000020   Code   RO          107    i.fRight            motor_control.o
     0x00002264   0x00002264   0x0000001c   Code   RO          108    i.forward           motor_control.o
-    0x00002280   0x00002280   0x00000090   Code   RO          226    i.green_moving      led_control.o
-    0x00002310   0x00002310   0x00000068   Code   RO          227    i.green_off         led_control.o
-    0x00002378   0x00002378   0x00000068   Code   RO          228    i.green_on          led_control.o
-    0x000023e0   0x000023e0   0x000000a4   Code   RO          332    i.initBuzzer        audio_control.o
-    0x00002484   0x00002484   0x00000174   Code   RO          229    i.initLED           led_control.o
+    0x00002280   0x00002280   0x00000090   Code   RO          225    i.green_moving      led_control.o
+    0x00002310   0x00002310   0x00000068   Code   RO          226    i.green_off         led_control.o
+    0x00002378   0x00002378   0x00000068   Code   RO          227    i.green_on          led_control.o
+    0x000023e0   0x000023e0   0x000000a4   Code   RO          315    i.initBuzzer        audio_control.o
+    0x00002484   0x00002484   0x00000174   Code   RO          228    i.initLED           led_control.o
     0x000025f8   0x000025f8   0x00000188   Code   RO          109    i.initPWM           motor_control.o
-    0x00002780   0x00002780   0x000000dc   Code   RO          308    i.initUART2         myuart.o
+    0x00002780   0x00002780   0x000000dc   Code   RO          291    i.initUART2         myuart.o
     0x0000285c   0x0000285c   0x000000a8   Code   RO          174    i.initUltrasound    myultrasound.o
-    0x00002904   0x00002904   0x0000003c   Code   RO          230    i.led_moving        led_control.o
-    0x00002940   0x00002940   0x00000034   Code   RO          233    i.led_start         led_control.o
-    0x00002974   0x00002974   0x00000012   Code   RO          234    i.led_stationary    led_control.o
+    0x00002904   0x00002904   0x0000003c   Code   RO          229    i.led_moving        led_control.o
+    0x00002940   0x00002940   0x00000034   Code   RO          230    i.led_start         led_control.o
+    0x00002974   0x00002974   0x00000012   Code   RO          231    i.led_stationary    led_control.o
     0x00002986   0x00002986   0x00000002   PAD
     0x00002988   0x00002988   0x00000020   Code   RO          110    i.leftTurn          motor_control.o
     0x000029a8   0x000029a8   0x000000b0   Code   RO            6    i.main              main.o
     0x00002a58   0x00002a58   0x00000084   Code   RO            7    i.motors            main.o
     0x00002adc   0x00002adc   0x00000054   Code   RO            8    i.music             main.o
-    0x00002b30   0x00002b30   0x00000020   Code   RO          420    i.osRtxErrorNotify  rtx_config.o
-    0x00002b50   0x00002b50   0x00000004   Code   RO          421    i.osRtxIdleThread   rtx_config.o
-    0x00002b54   0x00002b54   0x00000034   Code   RO          333    i.pauseTune         audio_control.o
-    0x00002b88   0x00002b88   0x000000e4   Code   RO          334    i.playCelebrate     audio_control.o
-    0x00002c6c   0x00002c6c   0x00000098   Code   RO          335    i.playMain          audio_control.o
-    0x00002d04   0x00002d04   0x00000090   Code   RO          336    i.playStart         audio_control.o
-    0x00002d94   0x00002d94   0x00000014   Code   RO          235    i.red_toggle        led_control.o
+    0x00002b30   0x00002b30   0x00000020   Code   RO          403    i.osRtxErrorNotify  rtx_config.o
+    0x00002b50   0x00002b50   0x00000004   Code   RO          404    i.osRtxIdleThread   rtx_config.o
+    0x00002b54   0x00002b54   0x00000034   Code   RO          316    i.pauseTune         audio_control.o
+    0x00002b88   0x00002b88   0x000000e4   Code   RO          317    i.playCelebrate     audio_control.o
+    0x00002c6c   0x00002c6c   0x00000098   Code   RO          318    i.playMain          audio_control.o
+    0x00002d04   0x00002d04   0x00000090   Code   RO          319    i.playStart         audio_control.o
+    0x00002d94   0x00002d94   0x00000014   Code   RO          232    i.red_toggle        led_control.o
     0x00002da8   0x00002da8   0x0000001c   Code   RO          111    i.reverse           motor_control.o
     0x00002dc4   0x00002dc4   0x00000020   Code   RO          112    i.rightTurn         motor_control.o
     0x00002de4   0x00002de4   0x00000034   Code   RO          175    i.self_drive        myultrasound.o
     0x00002e18   0x00002e18   0x00000018   Code   RO          113    i.stop              motor_control.o
     0x00002e30   0x00002e30   0x00000040   Code   RO          176    i.wait_sensor       myultrasound.o
     0x00002e70   0x00002e70   0x00000048   Data   RO            9    .constdata          main.o
-    0x00002eb8   0x00002eb8   0x00000064   Data   RO          390    .constdata          rtx_lib.o
-    0x00002f1c   0x00002f1c   0x000000a0   Data   RO          392    .rodata             rtx_lib.o
-    0x00002fbc   0x00002fbc   0x0000000b   Data   RO          545    .rodata.str1.4      RTX_CM0.lib(rtx_kernel.o)
+    0x00002eb8   0x00002eb8   0x00000064   Data   RO          373    .constdata          rtx_lib.o
+    0x00002f1c   0x00002f1c   0x000000a0   Data   RO          375    .rodata             rtx_lib.o
+    0x00002fbc   0x00002fbc   0x0000000b   Data   RO          528    .rodata.str1.4      RTX_CM0.lib(rtx_kernel.o)
     0x00002fc7   0x00002fc7   0x00000001   PAD
-    0x00002fc8   0x00002fc8   0x00000020   Data   RO         1039    Region$$Table       anon$$obj.o
+    0x00002fc8   0x00002fc8   0x00000020   Data   RO         1022    Region$$Table       anon$$obj.o
 
 
     Execution Region ER_RW (Exec base: 0x1ffff000, Load base: 0x00002fe8, Size: 0x00001b4c, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x00000160])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x1ffff000   COMPRESSED   0x00001040   Data   RW          385    .bss.os             rtx_lib.o
-    0x20000040   COMPRESSED   0x00000034   Data   RW          386    .bss.os.msgqueue.cb  rtx_lib.o
-    0x20000074   COMPRESSED   0x00000050   Data   RW          387    .bss.os.msgqueue.mem  rtx_lib.o
-    0x200000c4   COMPRESSED   0x00000088   Data   RW          388    .bss.os.thread.cb   rtx_lib.o
+    0x1ffff000   COMPRESSED   0x00001040   Data   RW          368    .bss.os             rtx_lib.o
+    0x20000040   COMPRESSED   0x00000034   Data   RW          369    .bss.os.msgqueue.cb  rtx_lib.o
+    0x20000074   COMPRESSED   0x00000050   Data   RW          370    .bss.os.msgqueue.mem  rtx_lib.o
+    0x200000c4   COMPRESSED   0x00000088   Data   RW          371    .bss.os.thread.cb   rtx_lib.o
     0x2000014c   COMPRESSED   0x00000004   PAD
-    0x20000150   COMPRESSED   0x00000200   Data   RW          389    .bss.os.thread.stack  rtx_lib.o
+    0x20000150   COMPRESSED   0x00000200   Data   RW          372    .bss.os.thread.stack  rtx_lib.o
     0x20000350   COMPRESSED   0x00000020   Data   RW           10    .data               main.o
     0x20000370   COMPRESSED   0x0000000c   Data   RW          177    .data               myultrasound.o
-    0x2000037c   COMPRESSED   0x00000004   Data   RW          236    .data               led_control.o
-    0x20000380   COMPRESSED   0x00000724   Data   RW          337    .data               audio_control.o
-    0x20000aa4   COMPRESSED   0x00000004   Data   RW          462    .data               system_mkl25z4.o
-    0x20000aa8   COMPRESSED   0x000000a4   Data   RW          546    .data.os            RTX_CM0.lib(rtx_kernel.o)
+    0x2000037c   COMPRESSED   0x00000004   Data   RW          233    .data               led_control.o
+    0x20000380   COMPRESSED   0x00000724   Data   RW          320    .data               audio_control.o
+    0x20000aa4   COMPRESSED   0x00000004   Data   RW          445    .data               system_mkl25z4.o
+    0x20000aa8   COMPRESSED   0x000000a4   Data   RW          529    .data.os            RTX_CM0.lib(rtx_kernel.o)
 
 
     Execution Region ER_ZI (Exec base: 0x20000b4c, Load base: 0x00003148, Size: 0x00000104, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000b4c        -       0x00000001   Zero   RW          929    .bss.PendST         RTX_CM0.lib(os_systick.o)
+    0x20000b4c        -       0x00000001   Zero   RW          912    .bss.PendST         RTX_CM0.lib(os_systick.o)
     0x20000b4d   0x00003148   0x00000003   PAD
-    0x20000b50        -       0x00000100   Zero   RW          448    STACK               startup_mkl25z4.o
+    0x20000b50        -       0x00000100   Zero   RW          431    STACK               startup_mkl25z4.o
 
 
 ==============================================================================
@@ -1855,8 +1850,8 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       740        110          0       1828          0       5379   audio_control.o
-       902         48          0          4          0       3935   led_control.o
+       740        108          0       1828          0       5387   audio_control.o
+       902         48          0          4          0       3931   led_control.o
        760        108         72         32          0     232534   main.o
        600         78          0          0          0       3597   motor_control.o
        340         32          0          0          0       1380   myuart.o
@@ -1867,7 +1862,7 @@ Image component sizes
        412         42          0          4          0       1647   system_mkl25z4.o
 
     ----------------------------------------------------------------------
-      4566        528        556       6824        256     271292   Object Totals
+      4566        526        556       6824        256     271296   Object Totals
          0          0         32          0          0          0   (incl. Generated)
          4          0          0          4          0          0   (incl. Padding)
 
@@ -1932,9 +1927,9 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     11696        872        568       6988        260     394024   Grand Totals
-     11696        872        568        352        260     394024   ELF Image Totals (compressed)
-     11696        872        568        352          0          0   ROM Totals
+     11696        870        568       6988        260     394028   Grand Totals
+     11696        870        568        352        260     394028   ELF Image Totals (compressed)
+     11696        870        568        352          0          0   ROM Totals
 
 ==============================================================================
 

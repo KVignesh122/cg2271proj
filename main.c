@@ -3,7 +3,7 @@
  *---------------------------------------------------------------------------*/
  
 #include "RTE_Components.h"
-#include  CMSIS_device_header
+#include CMSIS_device_header
 #include "cmsis_os2.h"
 #include "MKL25Z4.h"                    // Device header
 #include "Motor_Control.h"
@@ -59,7 +59,7 @@ void brain (void *argument) {
 			osEventFlagsSet(MusicControlFlag, 0x2U);
 			
 			// Stop movement command
-			if (rx_data & 0b01111000){
+			if (rx_data & 0b00011110){
 				osEventFlagsSet(LEDControlFlag, 0x2U);
 				osEventFlagsClear(LEDControlFlag, 0x4U);
 			}
@@ -162,7 +162,7 @@ void motors(void *argument) {
 				stop();
 			}
 			
-			else if (rx_data == 0x20) { //need set proper value
+			else if (rx_data == 0x0) { //need set proper value
 				self_drive();
 			}
 	}
