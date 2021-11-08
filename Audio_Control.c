@@ -244,7 +244,7 @@ void playStart() {
 		
 		TPM0->MOD = F2_MOD(startupTone[thisNote]);
 		TPM0_C0V = F2_MOD(startupTone[thisNote]) / 2;
-		osDelay((noteDuration * tempo * 10) / 10000);
+		osDelay((noteDuration * tempo * 34) / 10000);
 
 		pauseTune(noteDuration);
 	}
