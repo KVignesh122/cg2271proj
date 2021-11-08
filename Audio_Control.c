@@ -184,7 +184,7 @@ int endTone[] = {
   NOTE_F4,-2,
 };
 
-int tempo = 40;
+int tempo = 100;
 
 void initBuzzer(void) {
 	SIM_SCGC5 |= SIM_SCGC5_PORTD_MASK;
@@ -250,7 +250,7 @@ void playStart() {
 	}
 }
 
-// https://github.com/robsoncouto/arduino-songs/blob/master/pinkpanther/pinkpanther.ino
+// https://github.com/robsoncouto/arduino-songs/blob/master/happybirthday/happybirthday.ino
 void playCelebrate() {
 	int notes = sizeof(endTone) / sizeof(endTone[0]);
 	int wholenote = (60000 * 4) / tempo;
@@ -270,7 +270,7 @@ void playCelebrate() {
 		
 		TPM0->MOD = F2_MOD(endTone[thisNote]);
 		TPM0_C0V = F2_MOD(endTone[thisNote]) / 2;
-		osDelay((noteDuration * tempo * 30) / 1000); // Need to speed up this tune.
+		osDelay((noteDuration * (tempo + 5) * 3) / 1000); // Need to speed up this tune.
 
 		pauseTune(noteDuration);
 	}
