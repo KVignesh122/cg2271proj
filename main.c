@@ -67,6 +67,13 @@ void PORTA_IRQHandler(void) {
 
 void self_drive (void *argument) {
 	osEventFlagsWait(SelfDriveControlFlag, 0x2U, osFlagsWaitAll, osWaitForever);
+	
+	osEventFlagsSet(MusicControlFlag, 0x2U);
+	osEventFlagsClear(MusicControlFlag, 0x1U);
+	osEventFlagsClear(MusicControlFlag, 0x4U);
+	osEventFlagsSet(LEDControlFlag, 0x4U);
+	osEventFlagsClear(LEDControlFlag, 0x2U);
+	
 	while (1) {
 		if (noObstacle) {
 			counter = 0;
