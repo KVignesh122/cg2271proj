@@ -5,7 +5,7 @@
 
 void initBuzzer(void);
 void pauseTune(int);
-void playMain(void);
+void playMain(int);
 void playStart(void);
 void playCelebrate(void);
 
