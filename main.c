@@ -180,7 +180,7 @@ void brain (void *argument) {
 
 
 void music(void *argument) {
-	while(1) {
+	while (1) {
 		unsigned int instructions = osEventFlagsWait(MusicControlFlag, 0x7U, osFlagsWaitAny | osFlagsNoClear, osWaitForever);
 		if (instructions == 0b001) {
 			playStart();
@@ -189,10 +189,14 @@ void music(void *argument) {
 			osEventFlagsSet(MusicControlFlag, 0x2U);
 		}
 		else if (instructions == 0b010) {
-			playMain();
-		}
+				static int thisNote = 0;
+				playIt(thisNote);
+				thisNote += 2;
+				thisNote %= 196;
+			}
 		else if (instructions == 0b100) {
-			playCelebrate();	
+			playCelebrate();
+			osEventFlagsClear(MusicControlFlag, 0x4U);
 		}
 	}
 }
