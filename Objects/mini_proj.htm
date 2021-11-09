@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\mini_proj.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\mini_proj.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Fri Nov 05 18:30:50 2021
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Tue Nov 09 16:16:24 2021
 <BR><P>
 <H3>Maximum Stack Usage =        176 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -96,7 +96,7 @@ Global Symbols
 <P><STRONG><a name="[28]"></a>__main</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry.o(.ARM.Collect$$$$00000000))
 <BR>[Address Reference Count : 1]<UL><LI> startup_mkl25z4.o(.text)
 </UL>
-<P><STRONG><a name="[a9]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
+<P><STRONG><a name="[aa]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
 
 <P><STRONG><a name="[46]"></a>_main_scatterload</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry5.o(.ARM.Collect$$$$00000004))
 <BR><BR>[Calls]<UL><LI><a href="#[47]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
@@ -106,15 +106,15 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[47]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
 </UL>
 
-<P><STRONG><a name="[aa]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
+<P><STRONG><a name="[ab]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
 
-<P><STRONG><a name="[ab]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
+<P><STRONG><a name="[ac]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
 
-<P><STRONG><a name="[ac]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
+<P><STRONG><a name="[ad]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
 
-<P><STRONG><a name="[ad]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000D))
+<P><STRONG><a name="[ae]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000D))
 
-<P><STRONG><a name="[ae]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$0000000F))
+<P><STRONG><a name="[af]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$0000000F))
 
 <P><STRONG><a name="[45]"></a>Reset_Handler</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, startup_mkl25z4.o(.text))
 
@@ -252,22 +252,22 @@ Global Symbols
 <P><STRONG><a name="[4b]"></a>__aeabi_uidivmod</STRONG> (Thumb, 44 bytes, Stack size 12 bytes, uidiv.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = __aeabi_uidivmod
 </UL>
-<BR>[Called By]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initUART2
+<BR>[Called By]<UL><LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initUART2
 <LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemCoreClockUpdate
 <LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_idivmod
 </UL>
 
-<P><STRONG><a name="[af]"></a>__aeabi_idiv</STRONG> (Thumb, 0 bytes, Stack size 16 bytes, idiv.o(.text), UNUSED)
+<P><STRONG><a name="[b0]"></a>__aeabi_idiv</STRONG> (Thumb, 0 bytes, Stack size 16 bytes, idiv.o(.text), UNUSED)
 
 <P><STRONG><a name="[4a]"></a>__aeabi_idivmod</STRONG> (Thumb, 40 bytes, Stack size 16 bytes, idiv.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = __aeabi_idivmod &rArr; __aeabi_uidivmod
 </UL>
 <BR>[Calls]<UL><LI><a href="#[4b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod
 </UL>
-<BR>[Called By]<UL><LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pauseTune
-<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playStart
-<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playMain
-<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
+<BR>[Called By]<UL><LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pauseTune
+<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playStart
+<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playMain
+<LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
 </UL>
 
 <P><STRONG><a name="[63]"></a>__aeabi_memcpy</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, memcpya.o(.text))
@@ -278,18 +278,18 @@ Global Symbols
 <LI><a href="#[3d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osRtxMessageQueuePostProcess
 </UL>
 
-<P><STRONG><a name="[b0]"></a>__aeabi_memcpy4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
+<P><STRONG><a name="[b1]"></a>__aeabi_memcpy4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
 
-<P><STRONG><a name="[b1]"></a>__aeabi_memcpy8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
+<P><STRONG><a name="[b2]"></a>__aeabi_memcpy8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
 
 <P><STRONG><a name="[4d]"></a>__aeabi_memset</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, memseta.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_memset$wrapper
 <LI><a href="#[4c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
 </UL>
 
-<P><STRONG><a name="[b2]"></a>__aeabi_memset4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[b3]"></a>__aeabi_memset4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
-<P><STRONG><a name="[b3]"></a>__aeabi_memset8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[b4]"></a>__aeabi_memset8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
 <P><STRONG><a name="[4c]"></a>__aeabi_memclr</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, memseta.o(.text))
 <BR><BR>[Calls]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
@@ -303,7 +303,7 @@ Global Symbols
 <LI><a href="#[3a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;svcRtxThreadNew
 </UL>
 
-<P><STRONG><a name="[b4]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[b5]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
 <P><STRONG><a name="[4e]"></a>_memset$wrapper</STRONG> (Thumb, 18 bytes, Stack size 8 bytes, memseta.o(.text), UNUSED)
 <BR><BR>[Calls]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
@@ -314,7 +314,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[50]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_double_epilogue
 </UL>
-<BR>[Called By]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
+<BR>[Called By]<UL><LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
 </UL>
 
 <P><STRONG><a name="[51]"></a>__aeabi_i2d</STRONG> (Thumb, 34 bytes, Stack size 16 bytes, dflti.o(.text))
@@ -322,7 +322,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[50]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_double_epilogue
 </UL>
-<BR>[Called By]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
+<BR>[Called By]<UL><LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
 </UL>
 
 <P><STRONG><a name="[52]"></a>__aeabi_d2iz</STRONG> (Thumb, 62 bytes, Stack size 16 bytes, dfixi.o(.text))
@@ -330,7 +330,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_llsr
 </UL>
-<BR>[Called By]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
+<BR>[Called By]<UL><LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
 </UL>
 
 <P><STRONG><a name="[53]"></a>__aeabi_llsr</STRONG> (Thumb, 34 bytes, Stack size 8 bytes, llushr.o(.text))
@@ -340,9 +340,9 @@ Global Symbols
 <LI><a href="#[50]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_double_epilogue
 </UL>
 
-<P><STRONG><a name="[b5]"></a>_ll_ushift_r</STRONG> (Thumb, 0 bytes, Stack size 8 bytes, llushr.o(.text), UNUSED)
+<P><STRONG><a name="[b6]"></a>_ll_ushift_r</STRONG> (Thumb, 0 bytes, Stack size 8 bytes, llushr.o(.text), UNUSED)
 
-<P><STRONG><a name="[b6]"></a>__I$use$fp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, iusefp.o(.text), UNUSED)
+<P><STRONG><a name="[b7]"></a>__I$use$fp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, iusefp.o(.text), UNUSED)
 
 <P><STRONG><a name="[47]"></a>__scatterload</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, init.o(.text))
 <BR><BR>[Calls]<UL><LI><a href="#[54]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main_after_scatterload
@@ -350,7 +350,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_main_scatterload
 </UL>
 
-<P><STRONG><a name="[b7]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
+<P><STRONG><a name="[b8]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
 
 <P><STRONG><a name="[56]"></a>__aeabi_llsl</STRONG> (Thumb, 32 bytes, Stack size 8 bytes, llshl.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = __aeabi_llsl
@@ -358,7 +358,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[50]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_double_epilogue
 </UL>
 
-<P><STRONG><a name="[b8]"></a>_ll_shift_l</STRONG> (Thumb, 0 bytes, Stack size 8 bytes, llshl.o(.text), UNUSED)
+<P><STRONG><a name="[b9]"></a>_ll_shift_l</STRONG> (Thumb, 0 bytes, Stack size 8 bytes, llshl.o(.text), UNUSED)
 
 <P><STRONG><a name="[7d]"></a>OS_Tick_AcknowledgeIRQ</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, os_systick.o(.text.OS_Tick_AcknowledgeIRQ))
 <BR><BR>[Called By]<UL><LI><a href="#[49]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osRtxTick_Handler
@@ -378,7 +378,7 @@ Global Symbols
 <LI><a href="#[3d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osRtxMessageQueuePostProcess
 </UL>
 
-<P><STRONG><a name="[b9]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
+<P><STRONG><a name="[ba]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
 
 <P><STRONG><a name="[57]"></a>_double_round</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, depilogue.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = _double_round
@@ -398,9 +398,9 @@ Global Symbols
 <LI><a href="#[4f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_dmul
 </UL>
 
-<P><STRONG><a name="[ba]"></a>__decompress</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
+<P><STRONG><a name="[bb]"></a>__decompress</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
 
-<P><STRONG><a name="[bb]"></a>__decompress1</STRONG> (Thumb, 86 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
+<P><STRONG><a name="[bc]"></a>__decompress1</STRONG> (Thumb, 86 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
 
 <P><STRONG><a name="[85]"></a>OS_Tick_Enable</STRONG> (Thumb, 44 bytes, Stack size 0 bytes, os_systick.o(.text.OS_Tick_Enable))
 <BR><BR>[Called By]<UL><LI><a href="#[30]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;svcRtxKernelStart
@@ -417,16 +417,17 @@ Global Symbols
 <P><STRONG><a name="[87]"></a>osDelay</STRONG> (Thumb, 40 bytes, Stack size 8 bytes, rtx_delay.o(.text.osDelay))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = osDelay
 </UL>
-<BR>[Called By]<UL><LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pauseTune
-<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playStart
-<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playMain
-<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
+<BR>[Called By]<UL><LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pauseTune
+<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playStart
+<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playMain
+<LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
 <LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;led_stationary
 <LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;led_start
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;led_moving
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avoidObstacle
+<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USpulse
 <LI><a href="#[44]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;self_drive
 <LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;music
+<LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avoidObstacle
 <LI><a href="#[40]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED
 </UL>
 
@@ -435,12 +436,13 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[2b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;svcRtxEventFlagsClear
 </UL>
-<BR>[Called By]<UL><LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;music
+<BR>[Called By]<UL><LI><a href="#[44]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;self_drive
+<LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;music
 <LI><a href="#[41]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;brain
 <LI><a href="#[40]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED
 </UL>
 
-<P><STRONG><a name="[9b]"></a>osEventFlagsNew</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, rtx_evflags.o(.text.osEventFlagsNew))
+<P><STRONG><a name="[98]"></a>osEventFlagsNew</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, rtx_evflags.o(.text.osEventFlagsNew))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = osEventFlagsNew
 </UL>
 <BR>[Called By]<UL><LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -451,8 +453,10 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osRtxPostProcess
 </UL>
-<BR>[Called By]<UL><LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;music
+<BR>[Called By]<UL><LI><a href="#[44]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;self_drive
+<LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;music
 <LI><a href="#[41]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;brain
+<LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avoidObstacle
 <LI><a href="#[14]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART2_IRQHandler
 <LI><a href="#[40]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED
 </UL>
@@ -476,7 +480,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[a0]"></a>osKernelStart</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, rtx_kernel.o(.text.osKernelStart))
+<P><STRONG><a name="[9d]"></a>osKernelStart</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, rtx_kernel.o(.text.osKernelStart))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = osKernelStart
 </UL>
 <BR>[Called By]<UL><LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -735,13 +739,13 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[41]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;brain
 </UL>
 
-<P><STRONG><a name="[a1]"></a>osThreadFlagsWait</STRONG> (Thumb, 40 bytes, Stack size 16 bytes, rtx_thread.o(.text.osThreadFlagsWait))
+<P><STRONG><a name="[9e]"></a>osThreadFlagsWait</STRONG> (Thumb, 40 bytes, Stack size 16 bytes, rtx_thread.o(.text.osThreadFlagsWait))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = osThreadFlagsWait
 </UL>
 <BR>[Called By]<UL><LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
 </UL>
 
-<P><STRONG><a name="[9f]"></a>osThreadNew</STRONG> (Thumb, 36 bytes, Stack size 16 bytes, rtx_thread.o(.text.osThreadNew))
+<P><STRONG><a name="[9c]"></a>osThreadNew</STRONG> (Thumb, 36 bytes, Stack size 16 bytes, rtx_thread.o(.text.osThreadNew))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = osThreadNew
 </UL>
 <BR>[Called By]<UL><LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -760,7 +764,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> main.o(i.main)
 </UL>
-<P><STRONG><a name="[24]"></a>PORTA_IRQHandler</STRONG> (Thumb, 116 bytes, Stack size 8 bytes, main.o(i.PORTA_IRQHandler))
+<P><STRONG><a name="[24]"></a>PORTA_IRQHandler</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, main.o(i.PORTA_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = PORTA_IRQHandler
 </UL>
 <BR>[Calls]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__NVIC_ClearPendingIRQ
@@ -787,6 +791,14 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_mkl25z4.o(RESET)
 </UL>
+<P><STRONG><a name="[8d]"></a>USpulse</STRONG> (Thumb, 34 bytes, Stack size 8 bytes, myultrasound.o(i.USpulse))
+<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = USpulse &rArr; osDelay
+</UL>
+<BR>[Calls]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
+</UL>
+<BR>[Called By]<UL><LI><a href="#[44]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;self_drive
+</UL>
+
 <P><STRONG><a name="[55]"></a>__ARM_clz</STRONG> (Thumb, 46 bytes, Stack size 0 bytes, depilogue.o(i.__ARM_clz))
 <BR><BR>[Called By]<UL><LI><a href="#[50]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_double_epilogue
 </UL>
@@ -795,27 +807,24 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = __ARM_common_switch8
 </UL>
 <BR>[Called By]<UL><LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osRtxErrorNotify
-<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_moving
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_moving
 <LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemCoreClockUpdate
 </UL>
 
-<P><STRONG><a name="[bc]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
+<P><STRONG><a name="[bd]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
 
-<P><STRONG><a name="[bd]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
+<P><STRONG><a name="[be]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
 
-<P><STRONG><a name="[8d]"></a>avoidObstacle</STRONG> (Thumb, 196 bytes, Stack size 8 bytes, motor_control.o(i.avoidObstacle))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = avoidObstacle &rArr; osDelay
+<P><STRONG><a name="[8e]"></a>avoidObstacle</STRONG> (Thumb, 170 bytes, Stack size 8 bytes, main.o(i.avoidObstacle))
+<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = avoidObstacle &rArr; osEventFlagsSet &rArr; osRtxPostProcess &rArr; osRtxErrorNotify &rArr; __ARM_common_switch8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;stop
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rightTurn
+<BR>[Calls]<UL><LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osEventFlagsSet
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
-<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;leftTurn
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;forward
 </UL>
 <BR>[Called By]<UL><LI><a href="#[44]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;self_drive
 </UL>
 
-<P><STRONG><a name="[41]"></a>brain</STRONG> (Thumb, 210 bytes, Stack size 0 bytes, main.o(i.brain))
+<P><STRONG><a name="[41]"></a>brain</STRONG> (Thumb, 182 bytes, Stack size 0 bytes, main.o(i.brain))
 <BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = brain &rArr; osThreadFlagsSet &rArr; osRtxPostProcess &rArr; osRtxErrorNotify &rArr; __ARM_common_switch8
 </UL>
 <BR>[Calls]<UL><LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osThreadFlagsSet
@@ -825,21 +834,19 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> main.o(i.main)
 </UL>
-<P><STRONG><a name="[a4]"></a>fLeft</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, motor_control.o(i.fLeft))
+<P><STRONG><a name="[a3]"></a>fLeft</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, motor_control.o(i.fLeft))
 <BR><BR>[Called By]<UL><LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
 </UL>
 
-<P><STRONG><a name="[a3]"></a>fRight</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, motor_control.o(i.fRight))
+<P><STRONG><a name="[a4]"></a>fRight</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, motor_control.o(i.fRight))
 <BR><BR>[Called By]<UL><LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
 </UL>
 
-<P><STRONG><a name="[90]"></a>forward</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, motor_control.o(i.forward))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avoidObstacle
-<LI><a href="#[44]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;self_drive
-<LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
+<P><STRONG><a name="[9f]"></a>forward</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, motor_control.o(i.forward))
+<BR><BR>[Called By]<UL><LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
 </UL>
 
-<P><STRONG><a name="[92]"></a>green_moving</STRONG> (Thumb, 138 bytes, Stack size 4 bytes, led_control.o(i.green_moving))
+<P><STRONG><a name="[8f]"></a>green_moving</STRONG> (Thumb, 138 bytes, Stack size 4 bytes, led_control.o(i.green_moving))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = green_moving &rArr; __ARM_common_switch8
 </UL>
 <BR>[Calls]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
@@ -847,41 +854,41 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;led_moving
 </UL>
 
-<P><STRONG><a name="[97]"></a>green_off</STRONG> (Thumb, 100 bytes, Stack size 0 bytes, led_control.o(i.green_off))
+<P><STRONG><a name="[94]"></a>green_off</STRONG> (Thumb, 100 bytes, Stack size 0 bytes, led_control.o(i.green_off))
 <BR><BR>[Called By]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;led_start
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;led_moving
 </UL>
 
-<P><STRONG><a name="[9a]"></a>green_on</STRONG> (Thumb, 100 bytes, Stack size 0 bytes, led_control.o(i.green_on))
+<P><STRONG><a name="[97]"></a>green_on</STRONG> (Thumb, 100 bytes, Stack size 0 bytes, led_control.o(i.green_on))
 <BR><BR>[Called By]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;led_stationary
 <LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;led_start
 </UL>
 
-<P><STRONG><a name="[9e]"></a>initBuzzer</STRONG> (Thumb, 148 bytes, Stack size 0 bytes, audio_control.o(i.initBuzzer))
+<P><STRONG><a name="[9b]"></a>initBuzzer</STRONG> (Thumb, 148 bytes, Stack size 0 bytes, audio_control.o(i.initBuzzer))
 <BR><BR>[Called By]<UL><LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[9d]"></a>initLED</STRONG> (Thumb, 468 bytes, Stack size 0 bytes, led_control.o(i.initLED))
+<P><STRONG><a name="[9a]"></a>initLED</STRONG> (Thumb, 468 bytes, Stack size 0 bytes, led_control.o(i.initLED))
 <BR><BR>[Called By]<UL><LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[9c]"></a>initPWM</STRONG> (Thumb, 376 bytes, Stack size 0 bytes, motor_control.o(i.initPWM))
+<P><STRONG><a name="[99]"></a>initPWM</STRONG> (Thumb, 376 bytes, Stack size 0 bytes, motor_control.o(i.initPWM))
 <BR><BR>[Called By]<UL><LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[93]"></a>initUART2</STRONG> (Thumb, 210 bytes, Stack size 16 bytes, myuart.o(i.initUART2))
+<P><STRONG><a name="[90]"></a>initUART2</STRONG> (Thumb, 210 bytes, Stack size 16 bytes, myuart.o(i.initUART2))
 <BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = initUART2 &rArr; __aeabi_uidivmod
 </UL>
-<BR>[Calls]<UL><LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__NVIC_SetPriority
+<BR>[Calls]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__NVIC_SetPriority
 <LI><a href="#[4b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod
 </UL>
 <BR>[Called By]<UL><LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[95]"></a>initUltrasound</STRONG> (Thumb, 166 bytes, Stack size 8 bytes, myultrasound.o(i.initUltrasound))
+<P><STRONG><a name="[92]"></a>initUltrasound</STRONG> (Thumb, 166 bytes, Stack size 8 bytes, myultrasound.o(i.initUltrasound))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = initUltrasound &rArr; __NVIC_SetPriority
 </UL>
-<BR>[Calls]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__NVIC_SetPriority
+<BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__NVIC_SetPriority
 </UL>
 <BR>[Called By]<UL><LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
@@ -889,9 +896,9 @@ Global Symbols
 <P><STRONG><a name="[89]"></a>led_moving</STRONG> (Thumb, 56 bytes, Stack size 8 bytes, led_control.o(i.led_moving))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = led_moving &rArr; green_moving &rArr; __ARM_common_switch8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;red_toggle
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_off
-<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_moving
+<BR>[Calls]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;red_toggle
+<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_off
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_moving
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
 </UL>
 <BR>[Called By]<UL><LI><a href="#[40]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED
@@ -900,9 +907,9 @@ Global Symbols
 <P><STRONG><a name="[86]"></a>led_start</STRONG> (Thumb, 56 bytes, Stack size 8 bytes, led_control.o(i.led_start))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = led_start &rArr; osDelay
 </UL>
-<BR>[Calls]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;red_off
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_on
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_off
+<BR>[Calls]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;red_off
+<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_on
+<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_off
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
 </UL>
 <BR>[Called By]<UL><LI><a href="#[40]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED
@@ -911,30 +918,29 @@ Global Symbols
 <P><STRONG><a name="[88]"></a>led_stationary</STRONG> (Thumb, 18 bytes, Stack size 8 bytes, led_control.o(i.led_stationary))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = led_stationary &rArr; osDelay
 </UL>
-<BR>[Calls]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;red_toggle
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_on
+<BR>[Calls]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;red_toggle
+<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;green_on
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
 </UL>
 <BR>[Called By]<UL><LI><a href="#[40]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED
 </UL>
 
-<P><STRONG><a name="[8f]"></a>leftTurn</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, motor_control.o(i.leftTurn))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avoidObstacle
-<LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
+<P><STRONG><a name="[a1]"></a>leftTurn</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, motor_control.o(i.leftTurn))
+<BR><BR>[Called By]<UL><LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
 </UL>
 
 <P><STRONG><a name="[26]"></a>main</STRONG> (Thumb, 150 bytes, Stack size 0 bytes, main.o(i.main))
 <BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = main &rArr; initUART2 &rArr; __aeabi_uidivmod
 </UL>
-<BR>[Calls]<UL><LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osThreadNew
-<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osKernelStart
+<BR>[Calls]<UL><LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osThreadNew
+<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osKernelStart
 <LI><a href="#[5f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osKernelInitialize
-<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osEventFlagsNew
-<LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initUltrasound
-<LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initUART2
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initPWM
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initLED
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initBuzzer
+<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osEventFlagsNew
+<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initUltrasound
+<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initUART2
+<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initPWM
+<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initLED
+<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initBuzzer
 <LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemCoreClockUpdate
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> entry9a.o(.ARM.Collect$$$$0000000B)
@@ -942,23 +948,23 @@ Global Symbols
 <P><STRONG><a name="[42]"></a>motors</STRONG> (Thumb, 112 bytes, Stack size 0 bytes, main.o(i.motors))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = motors &rArr; osThreadFlagsWait
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;stop
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rightTurn
-<LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reverse
-<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osThreadFlagsWait
-<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;leftTurn
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;forward
-<LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fRight
-<LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fLeft
+<BR>[Calls]<UL><LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;stop
+<LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rightTurn
+<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reverse
+<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osThreadFlagsWait
+<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;leftTurn
+<LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;forward
+<LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fRight
+<LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fLeft
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> main.o(i.main)
 </UL>
 <P><STRONG><a name="[43]"></a>music</STRONG> (Thumb, 80 bytes, Stack size 0 bytes, main.o(i.music))
 <BR><BR>[Stack]<UL><LI>Max Depth = 176<LI>Call Chain = music &rArr; playCelebrate &rArr; __aeabi_dmul &rArr; _double_epilogue &rArr; __aeabi_llsl
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playStart
-<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playMain
-<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
+<BR>[Calls]<UL><LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playStart
+<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playMain
+<LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
 <LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osEventFlagsWait
 <LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osEventFlagsSet
 <LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osEventFlagsClear
@@ -979,81 +985,81 @@ Global Symbols
 <P><STRONG><a name="[34]"></a>osRtxIdleThread</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, rtx_config.o(i.osRtxIdleThread))
 <BR>[Address Reference Count : 1]<UL><LI> rtx_thread.o(.text.osRtxThreadStartup)
 </UL>
-<P><STRONG><a name="[a8]"></a>pauseTune</STRONG> (Thumb, 38 bytes, Stack size 16 bytes, audio_control.o(i.pauseTune))
+<P><STRONG><a name="[a9]"></a>pauseTune</STRONG> (Thumb, 38 bytes, Stack size 16 bytes, audio_control.o(i.pauseTune))
 <BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = pauseTune &rArr; __aeabi_idivmod &rArr; __aeabi_uidivmod
 </UL>
 <BR>[Calls]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
 <LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_idivmod
 </UL>
-<BR>[Called By]<UL><LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playStart
-<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playMain
-<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
+<BR>[Called By]<UL><LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playStart
+<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playMain
+<LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;playCelebrate
 </UL>
 
-<P><STRONG><a name="[a7]"></a>playCelebrate</STRONG> (Thumb, 200 bytes, Stack size 48 bytes, audio_control.o(i.playCelebrate))
+<P><STRONG><a name="[a8]"></a>playCelebrate</STRONG> (Thumb, 198 bytes, Stack size 48 bytes, audio_control.o(i.playCelebrate))
 <BR><BR>[Stack]<UL><LI>Max Depth = 176<LI>Call Chain = playCelebrate &rArr; __aeabi_dmul &rArr; _double_epilogue &rArr; __aeabi_llsl
 </UL>
 <BR>[Calls]<UL><LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_i2d
 <LI><a href="#[4f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_dmul
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_d2iz
-<LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pauseTune
+<LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pauseTune
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
 <LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_idivmod
 </UL>
 <BR>[Called By]<UL><LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;music
 </UL>
 
-<P><STRONG><a name="[a6]"></a>playMain</STRONG> (Thumb, 128 bytes, Stack size 16 bytes, audio_control.o(i.playMain))
+<P><STRONG><a name="[a7]"></a>playMain</STRONG> (Thumb, 128 bytes, Stack size 16 bytes, audio_control.o(i.playMain))
 <BR><BR>[Stack]<UL><LI>Max Depth = 60<LI>Call Chain = playMain &rArr; pauseTune &rArr; __aeabi_idivmod &rArr; __aeabi_uidivmod
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pauseTune
+<BR>[Calls]<UL><LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pauseTune
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
 <LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_idivmod
 </UL>
 <BR>[Called By]<UL><LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;music
 </UL>
 
-<P><STRONG><a name="[a5]"></a>playStart</STRONG> (Thumb, 118 bytes, Stack size 24 bytes, audio_control.o(i.playStart))
+<P><STRONG><a name="[a6]"></a>playStart</STRONG> (Thumb, 118 bytes, Stack size 24 bytes, audio_control.o(i.playStart))
 <BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = playStart &rArr; pauseTune &rArr; __aeabi_idivmod &rArr; __aeabi_uidivmod
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pauseTune
+<BR>[Calls]<UL><LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pauseTune
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
 <LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_idivmod
 </UL>
 <BR>[Called By]<UL><LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;music
 </UL>
 
-<P><STRONG><a name="[99]"></a>red_off</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, led_control.o(i.red_off))
+<P><STRONG><a name="[96]"></a>red_off</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, led_control.o(i.red_off))
 <BR><BR>[Called By]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;led_start
 </UL>
 
-<P><STRONG><a name="[98]"></a>red_toggle</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, led_control.o(i.red_toggle))
+<P><STRONG><a name="[95]"></a>red_toggle</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, led_control.o(i.red_toggle))
 <BR><BR>[Called By]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;led_stationary
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;led_moving
 </UL>
 
-<P><STRONG><a name="[a2]"></a>reverse</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, motor_control.o(i.reverse))
+<P><STRONG><a name="[a0]"></a>reverse</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, motor_control.o(i.reverse))
 <BR><BR>[Called By]<UL><LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
 </UL>
 
-<P><STRONG><a name="[91]"></a>rightTurn</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, motor_control.o(i.rightTurn))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avoidObstacle
-<LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
+<P><STRONG><a name="[a2]"></a>rightTurn</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, motor_control.o(i.rightTurn))
+<BR><BR>[Called By]<UL><LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
 </UL>
 
-<P><STRONG><a name="[44]"></a>self_drive</STRONG> (Thumb, 104 bytes, Stack size 0 bytes, main.o(i.self_drive))
-<BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = self_drive &rArr; osEventFlagsWait &rArr; EventFlagsCheck
+<P><STRONG><a name="[44]"></a>self_drive</STRONG> (Thumb, 196 bytes, Stack size 8 bytes, main.o(i.self_drive))
+<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = self_drive &rArr; avoidObstacle &rArr; osEventFlagsSet &rArr; osRtxPostProcess &rArr; osRtxErrorNotify &rArr; __ARM_common_switch8
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osEventFlagsWait
+<LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osEventFlagsSet
+<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osEventFlagsClear
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;forward
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avoidObstacle
+<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USpulse
+<LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avoidObstacle
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> main.o(i.main)
 </UL>
-<P><STRONG><a name="[8e]"></a>stop</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, motor_control.o(i.stop))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avoidObstacle
-<LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
+<P><STRONG><a name="[a5]"></a>stop</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, motor_control.o(i.stop))
+<BR><BR>[Called By]<UL><LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
 </UL>
 <P>
 <H3>
@@ -1064,16 +1070,16 @@ Local Symbols
 <LI><a href="#[24]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PORTA_IRQHandler
 </UL>
 
-<P><STRONG><a name="[96]"></a>__NVIC_SetPriority</STRONG> (Thumb, 110 bytes, Stack size 8 bytes, myultrasound.o(i.__NVIC_SetPriority))
+<P><STRONG><a name="[93]"></a>__NVIC_SetPriority</STRONG> (Thumb, 110 bytes, Stack size 8 bytes, myultrasound.o(i.__NVIC_SetPriority))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = __NVIC_SetPriority
 </UL>
-<BR>[Called By]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initUltrasound
+<BR>[Called By]<UL><LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initUltrasound
 </UL>
 
-<P><STRONG><a name="[94]"></a>__NVIC_SetPriority</STRONG> (Thumb, 110 bytes, Stack size 8 bytes, myuart.o(i.__NVIC_SetPriority))
+<P><STRONG><a name="[91]"></a>__NVIC_SetPriority</STRONG> (Thumb, 110 bytes, Stack size 8 bytes, myuart.o(i.__NVIC_SetPriority))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = __NVIC_SetPriority
 </UL>
-<BR>[Called By]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initUART2
+<BR>[Called By]<UL><LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;initUART2
 </UL>
 
 <P><STRONG><a name="[2f]"></a>svcRtxKernelInitialize</STRONG> (Thumb, 328 bytes, Stack size 32 bytes, rtx_kernel.o(.text.svcRtxKernelInitialize))

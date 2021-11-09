@@ -18,8 +18,7 @@
  * Application main thread
  *---------------------------------------------------------------------------*/
 volatile unsigned int rx_data = 0x0U;
-volatile unsigned int counter = 0;
-volatile unsigned int noObstacle = 1;
+volatile unsigned int obstacle = 0;
  
 osThreadId_t motorThreadID;
 osThreadId_t brainThreadID;
@@ -45,13 +44,6 @@ const osThreadAttr_t realTime = {
 };
 
 
-static void delay(volatile uint32_t nof) {
-  while(nof!=0) {
-    __asm("NOP");
-    nof--;
-  }
-}
-
 void UART2_IRQHandler(void) {
 	NVIC_ClearPendingIRQ(UART2_IRQn);
 	if (UART2->S1 & UART_S1_RDRF_MASK) {
@@ -65,11 +57,9 @@ void UART2_IRQHandler(void) {
 
 void PORTA_IRQHandler(void) {
 	NVIC_ClearPendingIRQ(PORTA_IRQn);
-	if ((PORTA->ISFR & MASK(ECHO)) && counter < 0x400 && counter > 0) { //Ensure the wave received was only short amount of time of delay
-		noObstacle = 0;
-		NVIC_DisableIRQ(PORTA_IRQn);
+	if (PORTA->ISFR & MASK(ECHO)) { //Ensure the wave received was only short amount of time of delay
+		obstacle = 1;
 	}
-	counter = 0x7D00;
 	PORTA->ISFR = 0xffffffff;
 }
 
@@ -114,24 +104,20 @@ void self_drive (void *argument) {
 	osEventFlagsSet(LEDControlFlag, 0x4U);
 	osEventFlagsClear(LEDControlFlag, 0x2U);
 	
-	avoidObstacle();
+	// move forward
+	rx_data = 0x10;
+	osEventFlagsSet(instructionFlag, 0x01U);
+	while (1) {
+		if (obstacle) {
+			avoidObstacle();
+			break;
+		}
+		USpulse();
+		NVIC_EnableIRQ(PORTA_IRQn);
+		osDelay(10);
+		NVIC_DisableIRQ(PORTA_IRQn);
+	}
 	osEventFlagsClear(SelfDriveControlFlag, 0x2U); 
-	
-//	while (1) {
-//		if (noObstacle) {
-//			counter = 0;
-//			forward();
-//			PTA->PSOR |= MASK(TRIGGER);
-//			osDelay(1);
-//			PTA->PCOR |= MASK(TRIGGER);
-//			while (counter < 0x7D00) {
-//				counter++;
-//			}
-		//} else {
-			//avoidObstacle();
-			//noObstacle = 1;
-		//}
-	//}
 }
 
 
@@ -160,7 +146,6 @@ void brain (void *argument) {
 		
 		//Self-Driving
 		else if (rx_data == 0b00000010) {
-			NVIC_EnableIRQ(PORTA_IRQn);
 			osEventFlagsSet(SelfDriveControlFlag, 0x2U); 
 		}
 		
@@ -232,27 +217,27 @@ void motors(void *argument) {
 				forward();
 			} 
 			
-			else if (rx_data == 0x12) { //backward 0b00010010
+			else if (rx_data == 0x12) { // backward 0b00010010
 				reverse();
 			} 
 			
-			else if (rx_data == 0x14) { //left 90d 0b00010100
+			else if (rx_data == 0x14) { // left turn 0b00010100
 				leftTurn();
 			} 
 			
-			else if (rx_data == 0x16) { //left 90d 0b00010110
+			else if (rx_data == 0x16) { // right turn 0b00010110
 				rightTurn();
 			} 
 			
-			else if (rx_data == 0x18) { //left 90d 0b00011000
+			else if (rx_data == 0x18) { // slight left 0b00011000
 				fLeft();
 			} 
 			
-			else if (rx_data == 0x1A) { //left 90d 0b00011001
+			else if (rx_data == 0x1A) { // slight right 0b00011001
 				fRight();
 			} 
 			
-			else if (rx_data == 0x1E) { //stop 0b00011110
+			else if (rx_data == 0x1E) { // stop 0b00011110
 				stop();
 			}
 	}

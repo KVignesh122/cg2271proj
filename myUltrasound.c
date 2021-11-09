@@ -30,6 +30,11 @@ void initUltrasound(void) {
   NVIC_DisableIRQ(PORTA_IRQn);
 }
 
+void USpulse() {
+	PTA->PSOR |= MASK(TRIGGER);
+	osDelay(1);
+	PTA->PCOR |= MASK(TRIGGER);
+}
 
 //void PORTA_IRQHandler(void) {
 //	NVIC_ClearPendingIRQ(PORTA_IRQn);

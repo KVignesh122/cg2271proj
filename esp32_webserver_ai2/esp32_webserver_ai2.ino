@@ -5,14 +5,9 @@
 #define TXD2 17
 
 // Replace with your network credentials
-//const char* ssid = "Vignesh S20";
-//const char* password = "test1234";
 
 //const char* ssid = "Redmi Note 9S_1993";
 //const char* password = "Lyz1999/2";
-
-const char* ssid = "Josh Lee's Phone";
-const char* password = "bananananana";
 
 // Set web server port number to 80
 WiFiServer server(80);
@@ -35,22 +30,21 @@ const long timeoutTime = 2000;
 int wait30 = 30000; // time to reconnect when connection is lost.
 
 // Vignesh
-//IPAddress local_IP(192, 168, 223, 220);
-//IPAddress gateway(192, 168, 223, 205);
+const char* ssid = "Vignesh S20";
+const char* password = "test1234";
+IPAddress local_IP(192, 168, 95, 117);
+IPAddress gateway(192, 168, 95, 92);
+
 // Josh
-IPAddress local_IP(192, 168, 104, 117);
-IPAddress gateway(192, 168, 104, 1);
+//const char* ssid = "Josh Lee's Phone";
+//const char* password = "bananananana";
+//IPAddress local_IP(192, 168, 104, 117);
+//IPAddress gateway(192, 168, 104, 1);
+
+//Don't need to touch
 IPAddress subnet(255, 255, 255, 0);
 IPAddress primaryDNS(8, 8, 8, 8);
 IPAddress secondaryDNS(8, 8, 4, 4); 
-
-//// This is your Static IP
-//IPAddress local_IP(192, 168, 169, 42);
-//// Gateway IP address
-//IPAddress gateway(192, 168, 169, 126);
-//IPAddress subnet(255, 255, 255, 0);
-//IPAddress primaryDNS(8, 8, 8, 8);
-//IPAddress secondaryDNS(8, 8, 4, 4); 
 
 void setup() {
   Serial.begin(115200);
