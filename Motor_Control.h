@@ -2,13 +2,11 @@
 #define MOTOR_H
 
 void initPWM(void);
-void forward(void);
-void reverse(void);
+void forward(int);
+void reverse(int);
 void stop(void);
-void leftTurn(void);
-void rightTurn(void);
-void fRight(void);
-void fLeft(void);
-void avoidObstacle(void);
-
+void leftTurn(int);
+void rightTurn(int);
+void fRight(int);
+void fLeft(int);
 #endif

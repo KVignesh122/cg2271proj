@@ -18,13 +18,15 @@
  * Application main thread
  *---------------------------------------------------------------------------*/
 volatile unsigned int rx_data = 0x0U;
-volatile unsigned int obstacle = 0;
+volatile unsigned int counter = 0;
+//volatile unsigned int checker;
  
 osThreadId_t motorThreadID;
 osThreadId_t brainThreadID;
 osThreadId_t LEDThreadID;
 osThreadId_t musicThreadID;
-osThreadId_t SelfDriveID;;
+osThreadId_t SelfDriveID;
+osThreadId_t avoidObstacleID;
 
 osEventFlagsId_t instructionFlag;
 osEventFlagsId_t LEDControlFlag;
@@ -57,45 +59,23 @@ void UART2_IRQHandler(void) {
 
 void PORTA_IRQHandler(void) {
 	NVIC_ClearPendingIRQ(PORTA_IRQn);
-	if (PORTA->ISFR & MASK(ECHO)) { //Ensure the wave received was only short amount of time of delay
-		obstacle = 1;
+	if ((PORTA->ISFR & MASK(ECHO)) && counter < 0x9A0) { //Ensure the wave received was only short amount of time of delay
+		if (rx_data != 0xFFFF) {
+			osEventFlagsSet(SelfDriveControlFlag, 0x4U);
+			osEventFlagsClear(SelfDriveControlFlag, 0x2U);
+			//checker = counter; //To check how far the object is
+		counter = 0xC2271;
+		} else {
+			osEventFlagsSet(SelfDriveControlFlag, 0x8U);
+			osEventFlagsClear(SelfDriveControlFlag, 0x2U);
+		}
+	} else {
+		counter = 0x7D00;
 	}
 	PORTA->ISFR = 0xffffffff;
 }
 
-void avoidObstacle() {
-	rx_data = 0x1E;
-	osEventFlagsSet(instructionFlag, 0x01U);
-	osDelay(1000);
-	
-	// leftTurn 100 deg
-	rx_data = 0x14;
-	osEventFlagsSet(instructionFlag, 0x01U);
-	osDelay(810);
-	
-	rx_data = 0x1E;
-	osEventFlagsSet(instructionFlag, 0x01U);
-	osDelay(1000);
-	
-	// loop around
-	rx_data = 0x1A;
-	osEventFlagsSet(instructionFlag, 0x01U);
-	osDelay(5600);
-	rx_data = 0x1E;
-	osEventFlagsSet(instructionFlag, 0x01U);
-	osDelay(1000);
-	
-	// leftTurn 90 deg
-	rx_data = 0x14;
-	osEventFlagsSet(instructionFlag, 0x01U);
-	osDelay(650);
-	
-	rx_data = 0x1E;
-	osEventFlagsSet(instructionFlag, 0x01U);
-	osDelay(1000);
-}
-
-void self_drive (void *argument) {
+void self_drive(void *argument) {
 	osEventFlagsWait(SelfDriveControlFlag, 0x2U, osFlagsWaitAll, osWaitForever);
 	
 	osEventFlagsSet(MusicControlFlag, 0x2U);
@@ -107,21 +87,68 @@ void self_drive (void *argument) {
 	// move forward
 	rx_data = 0x10;
 	osEventFlagsSet(instructionFlag, 0x01U);
+	
 	while (1) {
-		if (obstacle) {
-			avoidObstacle();
+		counter = 0;
+		USpulse();
+		while (counter < 0x5830) {
+			counter++;
+		}
+		if (counter == 0xC2271) {
 			break;
 		}
-		USpulse();
-		NVIC_EnableIRQ(PORTA_IRQn);
-		osDelay(10);
-		NVIC_DisableIRQ(PORTA_IRQn);
+	} 
+}
+
+void avoidObstacle(void *argument) {
+	int instructions = osEventFlagsWait(SelfDriveControlFlag, 0xCU, osFlagsWaitAll, osWaitForever);
+	
+	if (instructions == 0b10) {
+		rx_data = 0x1E;
+		osEventFlagsSet(instructionFlag, 0x01U);
+		osDelay(1000);
+		
+		// leftTurn 100 deg
+		rx_data = 0x14;
+		osEventFlagsSet(instructionFlag, 0x01U);
+		osDelay(810);
+		
+		rx_data = 0x1E;
+		osEventFlagsSet(instructionFlag, 0x01U);
+		osDelay(1000);
+		
+		// loop around
+		rx_data = 0x1A;
+		osEventFlagsSet(instructionFlag, 0x01U);
+		osDelay(5600);
+		rx_data = 0x1E;
+		osEventFlagsSet(instructionFlag, 0x01U);
+		osDelay(1000);
+		
+		// leftTurn 90 deg
+		rx_data = 0x14;
+		osEventFlagsSet(instructionFlag, 0x01U);
+		osDelay(650);
+		
+		rx_data = 0x1E;
+		osEventFlagsSet(instructionFlag, 0x01U);
+		osDelay(1000);
+		
+		rx_data = 0xFFFFF;
+		osEventFlagsSet(SelfDriveControlFlag, 0x2U);
+		osEventFlagsClear(SelfDriveControlFlag, 0x4U);
+		
+	} else if (instructions == 0b100){
+		// stop
+		rx_data = 0x1E;
+		osEventFlagsSet(instructionFlag, 0x01U);
 	}
-	osEventFlagsClear(SelfDriveControlFlag, 0x2U); 
 }
 
 
-void brain (void *argument) {
+
+
+void brain(void *argument) {
 	for (;;) {
 		osEventFlagsWait(instructionFlag, 0x01U, osFlagsWaitAll, osWaitForever);
 		/** Read rx_data and set other thread flags */
@@ -166,6 +193,7 @@ void brain (void *argument) {
 
 
 void music(void *argument) {
+	int thisNote = 0;
 	while (1) {
 		unsigned int instructions = osEventFlagsWait(MusicControlFlag, 0x7U, osFlagsWaitAny | osFlagsNoClear, osWaitForever);
 		if (instructions == 0b001) {
@@ -175,8 +203,7 @@ void music(void *argument) {
 			osEventFlagsSet(MusicControlFlag, 0x2U);
 		}
 		else if (instructions == 0b010) {
-				static int thisNote = 0;
-				playIt(thisNote);
+				playMain(thisNote);
 				thisNote += 2;
 				thisNote %= 196;
 			}
@@ -212,6 +239,7 @@ void LED(void *argument) {
 }
 
 void motors(void *argument) {
+	int speed = 100;
 	while(1) {
           /*
            Perform necessary if-else checks to compare rx_data with expected values.
@@ -219,27 +247,27 @@ void motors(void *argument) {
            */
 			osThreadFlagsWait(0x1FU, osFlagsWaitAny, osWaitForever);
 			if (rx_data == 0x10) { //forward 0b00010000
-				forward();
+				forward(speed);
 			} 
 			
 			else if (rx_data == 0x12) { // backward 0b00010010
-				reverse();
+				reverse(speed);
 			} 
 			
 			else if (rx_data == 0x14) { // left turn 0b00010100
-				leftTurn();
+				leftTurn(speed);
 			} 
 			
 			else if (rx_data == 0x16) { // right turn 0b00010110
-				rightTurn();
+				rightTurn(speed);
 			} 
 			
 			else if (rx_data == 0x18) { // slight left 0b00011000
-				fLeft();
+				fLeft(speed);
 			} 
 			
 			else if (rx_data == 0x1A) { // slight right 0b00011001
-				fRight();
+				fRight(speed);
 			} 
 			
 			else if (rx_data == 0x1E) { // stop 0b00011110
@@ -274,6 +302,7 @@ int main (void) {
 	motorThreadID = osThreadNew(motors, NULL, &aboveNormalPriority);
 	musicThreadID = osThreadNew(music, NULL,NULL);
 	SelfDriveID = osThreadNew(self_drive, NULL, &highPriority);
+	avoidObstacleID = osThreadNew(avoidObstacle, NULL, &highPriority);
 
 	// Start thread execution
 	osKernelStart();                     

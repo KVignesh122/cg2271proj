@@ -30,16 +30,16 @@ const long timeoutTime = 2000;
 int wait30 = 30000; // time to reconnect when connection is lost.
 
 // Vignesh
-const char* ssid = "Vignesh S20";
-const char* password = "test1234";
-IPAddress local_IP(192, 168, 95, 117);
-IPAddress gateway(192, 168, 95, 92);
+//const char* ssid = "Vignesh S20";
+//const char* password = "test1234";
+//IPAddress local_IP(192, 168, 95, 117);
+//IPAddress gateway(192, 168, 95, 92);
 
 // Josh
-//const char* ssid = "Josh Lee's Phone";
-//const char* password = "bananananana";
-//IPAddress local_IP(192, 168, 104, 117);
-//IPAddress gateway(192, 168, 104, 1);
+const char* ssid = "Josh Lee's Phone";
+const char* password = "bananananana";
+IPAddress local_IP(192, 168, 104, 117);
+IPAddress gateway(192, 168, 104, 1);
 
 //Don't need to touch
 IPAddress subnet(255, 255, 255, 0);
