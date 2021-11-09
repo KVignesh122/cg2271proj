@@ -215,23 +215,18 @@ void pauseTune(int duration) {
 }
 
 // https://github.com/robsoncouto/arduino-songs/blob/master/merrychristmas/merrychristmas.ino
-void playMain() {
-	int notes = sizeof(merryChristmas) / sizeof(merryChristmas[0]);
+void playMain(int thisNote) {
 	int wholenote = (60000 * 4) / tempo;
 	int divider = 0, noteDuration = 0;
-	while(1){
-		for (int thisNote = 0; thisNote < notes; thisNote += 2) {
-			// calculates the duration of each note
-			divider = merryChristmas[thisNote + 1];
-			noteDuration = (wholenote) / divider;
-			
-			TPM0->MOD = F2_MOD(merryChristmas[thisNote]);
-			TPM0_C0V = F2_MOD(merryChristmas[thisNote]) / 2;
-			osDelay((noteDuration * tempo * 50) / 10000);
+	
+	divider = merryChristmas[thisNote + 1];
+	noteDuration = (wholenote) / divider;
+	
+	TPM0->MOD = F2_MOD(merryChristmas[thisNote]);
+	TPM0_C0V = F2_MOD(merryChristmas[thisNote]) / 2;
+	osDelay((noteDuration * tempo * 50) / 10000);
 
-			pauseTune(noteDuration);
-		}
-	}
+	pauseTune(noteDuration);
 }
 
 // https://www.tutorialspoint.com/arduino/arduino_tone_library.htm
