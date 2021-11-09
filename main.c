@@ -44,6 +44,14 @@ const osThreadAttr_t realTime = {
 	.priority = osPriorityRealtime
 };
 
+
+static void delay(volatile uint32_t nof) {
+  while(nof!=0) {
+    __asm("NOP");
+    nof--;
+  }
+}
+
 void UART2_IRQHandler(void) {
 	NVIC_ClearPendingIRQ(UART2_IRQn);
 	if (UART2->S1 & UART_S1_RDRF_MASK) {
@@ -65,6 +73,38 @@ void PORTA_IRQHandler(void) {
 	PORTA->ISFR = 0xffffffff;
 }
 
+void avoidObstacle() {
+	rx_data = 0x1E;
+	osEventFlagsSet(instructionFlag, 0x01U);
+	osDelay(1000);
+	
+	// leftTurn 100 deg
+	rx_data = 0x14;
+	osEventFlagsSet(instructionFlag, 0x01U);
+	osDelay(810);
+	
+	rx_data = 0x1E;
+	osEventFlagsSet(instructionFlag, 0x01U);
+	osDelay(1000);
+	
+	// loop around
+	rx_data = 0x1A;
+	osEventFlagsSet(instructionFlag, 0x01U);
+	osDelay(5600);
+	rx_data = 0x1E;
+	osEventFlagsSet(instructionFlag, 0x01U);
+	osDelay(1000);
+	
+	// leftTurn 90 deg
+	rx_data = 0x14;
+	osEventFlagsSet(instructionFlag, 0x01U);
+	osDelay(650);
+	
+	rx_data = 0x1E;
+	osEventFlagsSet(instructionFlag, 0x01U);
+	osDelay(1000);
+}
+
 void self_drive (void *argument) {
 	osEventFlagsWait(SelfDriveControlFlag, 0x2U, osFlagsWaitAll, osWaitForever);
 	
@@ -74,21 +114,24 @@ void self_drive (void *argument) {
 	osEventFlagsSet(LEDControlFlag, 0x4U);
 	osEventFlagsClear(LEDControlFlag, 0x2U);
 	
-	while (1) {
-		if (noObstacle) {
-			counter = 0;
-			forward();
-			PTA->PSOR |= MASK(TRIGGER);
-			osDelay(1);
-			PTA->PCOR |= MASK(TRIGGER);
-			while (counter < 0x7D00) {
-				counter++;
-			}
-		} else {
-			avoidObstacle();
-			noObstacle = 1;
-		}
-	}
+	avoidObstacle();
+	osEventFlagsClear(SelfDriveControlFlag, 0x2U); 
+	
+//	while (1) {
+//		if (noObstacle) {
+//			counter = 0;
+//			forward();
+//			PTA->PSOR |= MASK(TRIGGER);
+//			osDelay(1);
+//			PTA->PCOR |= MASK(TRIGGER);
+//			while (counter < 0x7D00) {
+//				counter++;
+//			}
+		//} else {
+			//avoidObstacle();
+			//noObstacle = 1;
+		//}
+	//}
 }
 
 
@@ -118,7 +161,7 @@ void brain (void *argument) {
 		//Self-Driving
 		else if (rx_data == 0b00000010) {
 			NVIC_EnableIRQ(PORTA_IRQn);
-			osEventFlagsSet(SelfDriveControlFlag, 0x2U);
+			osEventFlagsSet(SelfDriveControlFlag, 0x2U); 
 		}
 		
 		// Connected
@@ -177,7 +220,7 @@ void LED(void *argument) {
 		}
 	}
 }
- 
+
 void motors(void *argument) {
 	while(1) {
           /*
@@ -194,19 +237,19 @@ void motors(void *argument) {
 			} 
 			
 			else if (rx_data == 0x14) { //left 90d 0b00010100
-				rightTurn();
-			} 
-			
-			else if (rx_data == 0x16) { //left 90d 0b00010110
 				leftTurn();
 			} 
 			
+			else if (rx_data == 0x16) { //left 90d 0b00010110
+				rightTurn();
+			} 
+			
 			else if (rx_data == 0x18) { //left 90d 0b00011000
-				fRight();
+				fLeft();
 			} 
 			
 			else if (rx_data == 0x1A) { //left 90d 0b00011001
-				fLeft();
+				fRight();
 			} 
 			
 			else if (rx_data == 0x1E) { //stop 0b00011110
