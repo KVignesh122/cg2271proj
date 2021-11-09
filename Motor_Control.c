@@ -3,12 +3,12 @@
 
 #define PTB0_Pin 0 // TPM1_CH0
 #define PTB1_Pin 1 // TPM1_CH1
-#define leftMotors TPM1_C0V // Green Wire, chip 1 A1
-#define rightMotors TPM1_C1V // Blue Wire, chip 1 B1
+#define leftMotors TPM1_C1V // Green Wire, chip 1 A1 ? Vig switched TPM1_C0V and TPM1_C1V so not sure if wire color comment is still correct.
+#define rightMotors TPM1_C0V // Blue Wire, chip 1 B1 ? Vig switched TPM1_C0V and TPM1_C1V so not sure if wire color comment is still correct.
 #define PTB2_Pin 2 // TPM2_CH0
 #define PTB3_Pin 3 // TPM2_CH1
-#define leftRevMotors TPM2_C0V // Yellow Wire, chip 2 A1
-#define rightRevMotors TPM2_C1V // Orange Wire, chip 2 B1
+#define leftRevMotors TPM2_C1V // Yellow Wire, chip 2 A1 ? Vig switched TPM2_C0V and TPM2_C1V so not sure if wire color comment is still correct.
+#define rightRevMotors TPM2_C0V // Orange Wire, chip 2 B1 ? Vig switched TPM2_C0V and TPM2_C1V so not sure if wire color comment is still correct.
 
 void initPWM(void){
 	
@@ -31,7 +31,7 @@ void initPWM(void){
 	
 	// Set Modulo Value [(Clk Speed)/(Prescalar)]/MOD = PWM Frequency
 	// 48MHz/128 = 375kHz/3750 = 100Hz << Something wrong with calculations, currently f = 82Hz
-	// The TPM period when using up counting is (MOD + 0x0001) × period of the TPM counter clock.
+	// The TPM period when using up counting is (MOD + 0x0001) Ã— period of the TPM counter clock.
 	TPM1->MOD = 2000; // Pg 554
 	
 	// Edge-Aligned PWM - Pg 553
@@ -81,15 +81,15 @@ void initPWM(void){
 void forward(void){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
-	leftMotors = 1500;
-	rightMotors = 1500;
+	leftMotors = 2000;
+	rightMotors = 2000;
 }
 
 void reverse(void){
 	leftMotors = 0;
 	rightMotors = 0;
-	leftRevMotors = 1000;
-	rightRevMotors = 1000;
+	leftRevMotors = 1300;
+	rightRevMotors = 1300;
 }
 
 void stop(void){
@@ -100,68 +100,29 @@ void stop(void){
 }
 
 void leftTurn(void){
-	leftRevMotors = 500;
+	leftRevMotors = 1200;
 	rightRevMotors = 0;
 	leftMotors = 0;
-	rightMotors = 1000;
+	rightMotors = 1950;
 }
 
 void rightTurn(void){
 	leftRevMotors = 0;
-	rightRevMotors = 500;
-	leftMotors = 1000;
+	rightRevMotors = 1300;
+	leftMotors = 1800;
 	rightMotors = 0;
 }
 
 void fRight(void){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
-	leftMotors = 1000;
-	rightMotors = 200;
+	leftMotors = 1200;
+	rightMotors = 100;
 }
 
 void fLeft(void){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
-	leftMotors = 200;
-	rightMotors = 1000;
-}
-
-void avoidObstacle(){
-	stop();
-	osDelay(2000);
-	leftTurn();
-	osDelay(800);
-	stop();
-	forward();
-	osDelay(2000);
-	stop();
-	rightTurn();
-	osDelay(800);
-	stop();
-	forward();
-	osDelay(2000);
-	stop();
-	rightTurn();
-	osDelay(800);
-	stop();
-	forward();
-	osDelay(2000);
-	stop();
-	rightTurn();
-	osDelay(800);
-	stop();
-	forward();
-	osDelay(2000);
-	stop();
-	rightTurn();
-	osDelay(800);
-	stop();
-	forward();
-	osDelay(2000);
-	stop();
-	leftTurn();
-	osDelay(800);
-	stop();
-	forward();
+	leftMotors = 100;
+	rightMotors = 1200;
 }
