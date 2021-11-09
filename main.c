@@ -171,8 +171,9 @@ void brain (void *argument) {
 		}
 		
 		// Finished
-		else if (rx_data == 0b00000100) {
-			osEventFlagsClear(MusicControlFlag, 0x3U);
+		else if (rx_data == 0b100) {
+			osEventFlagsClear(MusicControlFlag, 0x2U);
+			stop();
 			osEventFlagsSet(MusicControlFlag, 0x4U);
 		}
 	}
