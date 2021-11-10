@@ -19,7 +19,7 @@
  *---------------------------------------------------------------------------*/
 volatile unsigned int rx_data = 0x0U;
 volatile unsigned int counter = 0;
-//volatile unsigned int checker;
+volatile unsigned int checker = 0;
  
 osThreadId_t motorThreadID;
 osThreadId_t brainThreadID;
@@ -59,84 +59,90 @@ void UART2_IRQHandler(void) {
 
 void PORTA_IRQHandler(void) {
 	NVIC_ClearPendingIRQ(PORTA_IRQn);
-	if ((PORTA->ISFR & MASK(ECHO)) && counter < 0xA00) { //Ensure the wave received was only short amount of time of delay
+	if ((PORTA->ISFR & MASK(ECHO)) && counter < 0xFF0) { //Ensure the wave received was only short amount of time of delay
 		osEventFlagsSet(SelfDriveControlFlag, 0x4U);
 		//osEventFlagsClear(SelfDriveControlFlag, 0x2U); //Should clear itself
-		//checker = counter; //To check how far the object is
+		checker = counter; //To check how far the object is
 		counter = 0xC2271;
 	} else {
-		counter = 0x2D01;
+		counter = 0x4501;
 	}
 	PORTA->ISFR = 0xffffffff;
 }
 
 void self_drive(void *argument) {
-	osEventFlagsWait(SelfDriveControlFlag, 0x2U, osFlagsWaitAll, osWaitForever);
-	
-	osEventFlagsSet(MusicControlFlag, 0x2U);
-	osEventFlagsClear(MusicControlFlag, 0x5U);
-	osEventFlagsSet(LEDControlFlag, 0x4U);
-	osEventFlagsClear(LEDControlFlag, 0x2U);
-	
-	// move forward
-	rx_data = 0x10;
-	osEventFlagsSet(instructionFlag, 0x01U);
-	
 	while (1) {
-		counter = 0;
-		USpulse();
-		while (counter < 0x2F00) {
-			counter++;
+		osEventFlagsWait(SelfDriveControlFlag, 0x2U, osFlagsWaitAll, osWaitForever);
+		
+		osEventFlagsSet(MusicControlFlag, 0x2U);
+		osEventFlagsClear(MusicControlFlag, 0x5U);
+		osEventFlagsSet(LEDControlFlag, 0x4U);
+		osEventFlagsClear(LEDControlFlag, 0x2U);
+		osDelay(100);
+		
+		// move forward
+		rx_data = 0x10;
+		osEventFlagsSet(instructionFlag, 0x01U);
+		
+		while (1) {
+			counter = 0;
+			USpulse();
+			while (counter < 0x4500) {
+				counter++;
+			}
+			if (counter == 0xC2271) {
+				break;
+			}
 		}
-		if (counter == 0xC2271) {
-			break;
-		}
-	} 
+	}
 }
 
 void avoidObstacle(void *argument) {
 	static int end = 0;
-	int instructions = osEventFlagsWait(SelfDriveControlFlag, 0x4U, osFlagsWaitAny, osWaitForever);
-	
-	if (!end) { 
-		rx_data = 0x1E;
-		osEventFlagsSet(instructionFlag, 0x01U);
-		osDelay(1000);
-		
-		// leftTurn 100 deg
-		rx_data = 0x14;
-		osEventFlagsSet(instructionFlag, 0x01U);
-		osDelay(810);
-		
-		rx_data = 0x1E;
-		osEventFlagsSet(instructionFlag, 0x01U);
-		osDelay(1000);
-		
-		// loop around
-		rx_data = 0x1A;
-		osEventFlagsSet(instructionFlag, 0x01U);
-		osDelay(5600);
-		rx_data = 0x1E;
-		osEventFlagsSet(instructionFlag, 0x01U);
-		osDelay(1000);
-		
-		// leftTurn 90 deg
-		rx_data = 0x14;
-		osEventFlagsSet(instructionFlag, 0x01U);
-		osDelay(650);
-		
-		rx_data = 0x1E;
-		osEventFlagsSet(instructionFlag, 0x01U);
-		osDelay(1000);
-		
-		end = 1;
-		osEventFlagsSet(SelfDriveControlFlag, 0x2U);
-		//osEventFlagsClear(SelfDriveControlFlag, 0x4U); //Should clear itself
-		
-	} else if (end){ 
-		// stop
-		rx_data = 0x1E;
-		osEventFlagsSet(instructionFlag, 0x01U);
+	while (1) {
+		osEventFlagsWait(SelfDriveControlFlag, 0x4U, osFlagsWaitAny, osWaitForever);
+		if (!end) { 
+			rx_data = 0x1E;
+			osEventFlagsSet(instructionFlag, 0x01U);
+			osDelay(1000);
+			
+			// leftTurn 100 deg
+			rx_data = 0x14;
+			osEventFlagsSet(instructionFlag, 0x01U);
+			osDelay(500);
+			
+			rx_data = 0x1E;
+			osEventFlagsSet(instructionFlag, 0x01U);
+			osDelay(1000);
+			
+			
+			// loop around
+			rx_data = 0x1A;
+			osEventFlagsSet(instructionFlag, 0x01U);
+			osDelay(4900);
+			
+			rx_data = 0x1E;
+			osEventFlagsSet(instructionFlag, 0x01U);
+			osDelay(1000);
+			
+			// leftTurn 90 deg
+			rx_data = 0x14;
+			osEventFlagsSet(instructionFlag, 0x01U);
+			osDelay(550);
+			
+			rx_data = 0x1E;
+			osEventFlagsSet(instructionFlag, 0x01U);
+			osDelay(1000);
+			
+			end = 1;
+			osEventFlagsSet(SelfDriveControlFlag, 0x2U);
+			//osEventFlagsClear(SelfDriveControlFlag, 0x4U); //Should clear itself
+			
+		} else if (end){ 
+			// stop
+			rx_data = 0x1E;
+			osEventFlagsSet(instructionFlag, 0x01U);
+		}
 	}
 }
 
@@ -147,7 +153,6 @@ void brain(void *argument) {
 	for (;;) {
 		osEventFlagsWait(instructionFlag, 0x01U, osFlagsWaitAll, osWaitForever);
 		/** Read rx_data and set other thread flags */
-		
 		// Movement command
 		if (rx_data & 0b00010000) {
 			osThreadFlagsSet(motorThreadID, 0x1FU);

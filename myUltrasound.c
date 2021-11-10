@@ -17,10 +17,12 @@ void initUltrasound(void) {
 	PTA->PDDR |= MASK(TRIGGER);
 	PTA->PCOR |= MASK(TRIGGER);
 	
-	PORTA->PCR[ECHO] &= ~PORT_PCR_MUX_MASK;
+	PORTA->PCR[ECHO] &= ~(PORT_PCR_MUX_MASK | PORT_PCR_IRQC_MASK | PORT_PCR_PE_MASK | PORT_PCR_PS_MASK);
 	PORTA->PCR[ECHO] |= (
 		PORT_PCR_MUX(1) | // GPIO
-		PORT_PCR_IRQC(0x0A) //1010 Interrupt on falling edge
+		PORT_PCR_IRQC(0x0A) | //1010 Interrupt on falling edge
+		PORT_PCR_PE(1) |
+		PORT_PCR_PS(0)
 	);
 	
 	NVIC_SetPriority(PORTA_IRQn, 3);
