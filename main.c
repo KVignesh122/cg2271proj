@@ -294,10 +294,10 @@ int main (void) {
 	// Create new threads
 	LEDThreadID = osThreadNew(LED, NULL, NULL);
   brainThreadID = osThreadNew(brain, NULL, &realTime);
-	motorThreadID = osThreadNew(motors, NULL, &aboveNormalPriority);
+	motorThreadID = osThreadNew(motors, NULL, &highPriority);
 	musicThreadID = osThreadNew(music, NULL,NULL);
-	SelfDriveID = osThreadNew(self_drive, NULL, &highPriority);
-	avoidObstacleID = osThreadNew(avoidObstacle, NULL, &highPriority);
+	SelfDriveID = osThreadNew(self_drive, NULL, &aboveNormalPriority);
+	avoidObstacleID = osThreadNew(avoidObstacle, NULL, &aboveNormalPriority);
 
 	// Start thread execution
 	osKernelStart();                     
