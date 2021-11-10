@@ -59,18 +59,18 @@ void UART2_IRQHandler(void) {
 
 void PORTA_IRQHandler(void) {
 	NVIC_ClearPendingIRQ(PORTA_IRQn);
-	if ((PORTA->ISFR & MASK(ECHO)) && counter < 0x9A0) { //Ensure the wave received was only short amount of time of delay
+	if ((PORTA->ISFR & MASK(ECHO)) && counter < 0xA00) { //Ensure the wave received was only short amount of time of delay
 		if (rx_data != 0xFFFF) {
 			osEventFlagsSet(SelfDriveControlFlag, 0x4U);
 			osEventFlagsClear(SelfDriveControlFlag, 0x2U);
 			//checker = counter; //To check how far the object is
-		counter = 0xC2271;
+			counter = 0xC2271;
 		} else {
 			osEventFlagsSet(SelfDriveControlFlag, 0x8U);
 			osEventFlagsClear(SelfDriveControlFlag, 0x2U);
 		}
 	} else {
-		counter = 0x7D00;
+		counter = 0x2D01;
 	}
 	PORTA->ISFR = 0xffffffff;
 }
@@ -91,7 +91,7 @@ void self_drive(void *argument) {
 	while (1) {
 		counter = 0;
 		USpulse();
-		while (counter < 0x5830) {
+		while (counter < 0x2F00) {
 			counter++;
 		}
 		if (counter == 0xC2271) {
@@ -101,9 +101,9 @@ void self_drive(void *argument) {
 }
 
 void avoidObstacle(void *argument) {
-	int instructions = osEventFlagsWait(SelfDriveControlFlag, 0xCU, osFlagsWaitAll, osWaitForever);
+	int instructions = osEventFlagsWait(SelfDriveControlFlag, 0xCU, osFlagsWaitAny, osWaitForever);
 	
-	if (instructions == 0b10) {
+	if (instructions == 0b100) { //0b100
 		rx_data = 0x1E;
 		osEventFlagsSet(instructionFlag, 0x01U);
 		osDelay(1000);
@@ -138,7 +138,7 @@ void avoidObstacle(void *argument) {
 		osEventFlagsSet(SelfDriveControlFlag, 0x2U);
 		osEventFlagsClear(SelfDriveControlFlag, 0x4U);
 		
-	} else if (instructions == 0b100){
+	} else if (instructions == 0b1000){ //0b1000
 		// stop
 		rx_data = 0x1E;
 		osEventFlagsSet(instructionFlag, 0x01U);
