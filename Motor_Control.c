@@ -117,7 +117,7 @@ void rightTurn(int speed){
 void fRight(int speed){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
-	leftMotors = speed*(2000/100);
+	leftMotors = speed*(1800/100);
 	rightMotors = speed*(100/100);
 }
 
@@ -125,5 +125,5 @@ void fLeft(int speed){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
 	leftMotors = speed*(100/100);
-	rightMotors = speed*(2000/100);
+	rightMotors = speed*(1800/100);
 }
