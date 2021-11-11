@@ -1110,23 +1110,23 @@ Image Symbol Table
     ../clib/../cmprslib/zerorunl2.c          0x00000000   Number         0  __dczerorl2.o ABSOLUTE
     ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
     ../clib/microlib/division.c              0x00000000   Number         0  idiv.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
-    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
     ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
     ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
     ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
     ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  depilogue.o ABSOLUTE
@@ -1381,47 +1381,47 @@ Image Symbol Table
     i.__scatterload_copy                     0x00002094   Section       14  handlers.o(i.__scatterload_copy)
     i.__scatterload_zeroinit                 0x000020a2   Section       14  handlers.o(i.__scatterload_zeroinit)
     i.avoidObstacle                          0x000020b0   Section        0  main.o(i.avoidObstacle)
-    i.brain                                  0x000021b4   Section        0  main.o(i.brain)
-    i.fLeft                                  0x00002290   Section        0  motor_control.o(i.fLeft)
-    i.fRight                                 0x000022b0   Section        0  motor_control.o(i.fRight)
-    i.forward                                0x000022d0   Section        0  motor_control.o(i.forward)
-    i.green_moving                           0x000022f4   Section        0  led_control.o(i.green_moving)
-    i.green_off                              0x00002384   Section        0  led_control.o(i.green_off)
-    i.green_on                               0x000023ec   Section        0  led_control.o(i.green_on)
-    i.initBuzzer                             0x00002454   Section        0  audio_control.o(i.initBuzzer)
-    i.initLED                                0x000024f8   Section        0  led_control.o(i.initLED)
-    i.initPWM                                0x000026d8   Section        0  motor_control.o(i.initPWM)
-    i.initUART2                              0x00002860   Section        0  myuart.o(i.initUART2)
-    i.initUltrasound                         0x00002948   Section        0  myultrasound.o(i.initUltrasound)
-    i.led_moving                             0x000029f0   Section        0  led_control.o(i.led_moving)
-    i.led_start                              0x00002a2c   Section        0  led_control.o(i.led_start)
-    i.led_stationary                         0x00002a64   Section        0  led_control.o(i.led_stationary)
-    i.leftTurn                               0x00002a78   Section        0  motor_control.o(i.leftTurn)
-    i.main                                   0x00002a98   Section        0  main.o(i.main)
-    i.motors                                 0x00002b88   Section        0  main.o(i.motors)
-    i.music                                  0x00002c0c   Section        0  main.o(i.music)
-    i.osRtxErrorNotify                       0x00002c7c   Section        0  rtx_config.o(i.osRtxErrorNotify)
-    i.osRtxIdleThread                        0x00002c9c   Section        0  rtx_config.o(i.osRtxIdleThread)
-    i.pauseTune                              0x00002ca0   Section        0  audio_control.o(i.pauseTune)
-    i.playCelebrate                          0x00002cd4   Section        0  audio_control.o(i.playCelebrate)
-    i.playMain                               0x00002db8   Section        0  audio_control.o(i.playMain)
-    i.playStart                              0x00002e40   Section        0  audio_control.o(i.playStart)
-    i.red_off                                0x00002ed0   Section        0  led_control.o(i.red_off)
-    i.red_toggle                             0x00002ee4   Section        0  led_control.o(i.red_toggle)
-    i.reverse                                0x00002ef8   Section        0  motor_control.o(i.reverse)
-    i.rightTurn                              0x00002f1c   Section        0  motor_control.o(i.rightTurn)
-    i.self_drive                             0x00002f40   Section        0  main.o(i.self_drive)
-    i.stop                                   0x00002fe4   Section        0  motor_control.o(i.stop)
-    .constdata                               0x00002ffc   Section      108  main.o(.constdata)
-    .constdata                               0x00003068   Section      100  rtx_lib.o(.constdata)
-    os_idle_thread_attr                      0x00003068   Data          36  rtx_lib.o(.constdata)
-    os_timer_thread_attr                     0x0000308c   Data          36  rtx_lib.o(.constdata)
-    os_timer_mq_attr                         0x000030b0   Data          24  rtx_lib.o(.constdata)
-    .rodata                                  0x000030cc   Section      160  rtx_lib.o(.rodata)
-    __tagsym$$used                           0x000030cc   Number         0  rtx_lib.o(.rodata)
-    __tagsym$$used                           0x00003134   Number         0  rtx_lib.o(.rodata)
-    [Anonymous Symbol]                       0x0000316c   Section        0  rtx_kernel.o(.rodata.str1.4)
-    .L.str                                   0x0000316c   Data          11  rtx_kernel.o(.rodata.str1.4)
+    i.brain                                  0x000021c8   Section        0  main.o(i.brain)
+    i.fLeft                                  0x000022ac   Section        0  motor_control.o(i.fLeft)
+    i.fRight                                 0x000022cc   Section        0  motor_control.o(i.fRight)
+    i.forward                                0x000022ec   Section        0  motor_control.o(i.forward)
+    i.green_moving                           0x00002310   Section        0  led_control.o(i.green_moving)
+    i.green_off                              0x000023a0   Section        0  led_control.o(i.green_off)
+    i.green_on                               0x00002408   Section        0  led_control.o(i.green_on)
+    i.initBuzzer                             0x00002470   Section        0  audio_control.o(i.initBuzzer)
+    i.initLED                                0x00002514   Section        0  led_control.o(i.initLED)
+    i.initPWM                                0x000026f4   Section        0  motor_control.o(i.initPWM)
+    i.initUART2                              0x0000287c   Section        0  myuart.o(i.initUART2)
+    i.initUltrasound                         0x00002964   Section        0  myultrasound.o(i.initUltrasound)
+    i.led_moving                             0x00002a0c   Section        0  led_control.o(i.led_moving)
+    i.led_start                              0x00002a48   Section        0  led_control.o(i.led_start)
+    i.led_stationary                         0x00002a80   Section        0  led_control.o(i.led_stationary)
+    i.leftTurn                               0x00002a94   Section        0  motor_control.o(i.leftTurn)
+    i.main                                   0x00002ab4   Section        0  main.o(i.main)
+    i.motors                                 0x00002ba4   Section        0  main.o(i.motors)
+    i.music                                  0x00002c28   Section        0  main.o(i.music)
+    i.osRtxErrorNotify                       0x00002c98   Section        0  rtx_config.o(i.osRtxErrorNotify)
+    i.osRtxIdleThread                        0x00002cb8   Section        0  rtx_config.o(i.osRtxIdleThread)
+    i.pauseTune                              0x00002cbc   Section        0  audio_control.o(i.pauseTune)
+    i.playCelebrate                          0x00002cf0   Section        0  audio_control.o(i.playCelebrate)
+    i.playMain                               0x00002dd4   Section        0  audio_control.o(i.playMain)
+    i.playStart                              0x00002e5c   Section        0  audio_control.o(i.playStart)
+    i.red_off                                0x00002eec   Section        0  led_control.o(i.red_off)
+    i.red_toggle                             0x00002f00   Section        0  led_control.o(i.red_toggle)
+    i.reverse                                0x00002f14   Section        0  motor_control.o(i.reverse)
+    i.rightTurn                              0x00002f38   Section        0  motor_control.o(i.rightTurn)
+    i.self_drive                             0x00002f5c   Section        0  main.o(i.self_drive)
+    i.stop                                   0x00003000   Section        0  motor_control.o(i.stop)
+    .constdata                               0x00003018   Section      108  main.o(.constdata)
+    .constdata                               0x00003084   Section      100  rtx_lib.o(.constdata)
+    os_idle_thread_attr                      0x00003084   Data          36  rtx_lib.o(.constdata)
+    os_timer_thread_attr                     0x000030a8   Data          36  rtx_lib.o(.constdata)
+    os_timer_mq_attr                         0x000030cc   Data          24  rtx_lib.o(.constdata)
+    .rodata                                  0x000030e8   Section      160  rtx_lib.o(.rodata)
+    __tagsym$$used                           0x000030e8   Number         0  rtx_lib.o(.rodata)
+    __tagsym$$used                           0x00003150   Number         0  rtx_lib.o(.rodata)
+    [Anonymous Symbol]                       0x00003188   Section        0  rtx_kernel.o(.rodata.str1.4)
+    .L.str                                   0x00003188   Data          11  rtx_kernel.o(.rodata.str1.4)
     .bss.os                                  0x1ffff000   Section     4160  rtx_lib.o(.bss.os)
     os_mem                                   0x1ffff000   Data        4096  rtx_lib.o(.bss.os)
     os_isr_queue                             0x20000000   Data          64  rtx_lib.o(.bss.os)
@@ -1435,15 +1435,16 @@ Image Symbol Table
     .bss.os.thread.stack                     0x20000150   Section      512  rtx_lib.o(.bss.os.thread.stack)
     os_idle_thread_stack                     0x20000150   Data         256  rtx_lib.o(.bss.os.thread.stack)
     os_timer_thread_stack                    0x20000250   Data         256  rtx_lib.o(.bss.os.thread.stack)
-    .data                                    0x20000350   Section       52  main.o(.data)
+    .data                                    0x20000350   Section       56  main.o(.data)
     end                                      0x20000380   Data           4  main.o(.data)
-    .data                                    0x20000384   Section        4  led_control.o(.data)
-    count                                    0x20000384   Data           4  led_control.o(.data)
-    .data                                    0x20000388   Section     1828  audio_control.o(.data)
-    .data                                    0x20000aac   Section        4  system_mkl25z4.o(.data)
-    [Anonymous Symbol]                       0x20000b54   Section        0  os_systick.o(.bss.PendST)
-    PendST                                   0x20000b54   Data           1  os_systick.o(.bss.PendST)
-    STACK                                    0x20000b58   Section      256  startup_mkl25z4.o(STACK)
+    connected                                0x20000384   Data           4  main.o(.data)
+    .data                                    0x20000388   Section        4  led_control.o(.data)
+    count                                    0x20000388   Data           4  led_control.o(.data)
+    .data                                    0x2000038c   Section     1828  audio_control.o(.data)
+    .data                                    0x20000ab0   Section        4  system_mkl25z4.o(.data)
+    [Anonymous Symbol]                       0x20000b58   Section        0  os_systick.o(.bss.PendST)
+    PendST                                   0x20000b58   Data           1  os_systick.o(.bss.PendST)
+    STACK                                    0x20000b60   Section      256  startup_mkl25z4.o(STACK)
 
     Global Symbols
 
@@ -1595,46 +1596,46 @@ Image Symbol Table
     __ARM_common_switch8                     0x00001f6f   Thumb Code    28  led_control.o(i.__ARM_common_switch8)
     __scatterload_copy                       0x00002095   Thumb Code    14  handlers.o(i.__scatterload_copy)
     __scatterload_zeroinit                   0x000020a3   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    avoidObstacle                            0x000020b1   Thumb Code   234  main.o(i.avoidObstacle)
-    brain                                    0x000021b5   Thumb Code   194  main.o(i.brain)
-    fLeft                                    0x00002291   Thumb Code    22  motor_control.o(i.fLeft)
-    fRight                                   0x000022b1   Thumb Code    22  motor_control.o(i.fRight)
-    forward                                  0x000022d1   Thumb Code    28  motor_control.o(i.forward)
-    green_moving                             0x000022f5   Thumb Code   138  led_control.o(i.green_moving)
-    green_off                                0x00002385   Thumb Code   100  led_control.o(i.green_off)
-    green_on                                 0x000023ed   Thumb Code   100  led_control.o(i.green_on)
-    initBuzzer                               0x00002455   Thumb Code   148  audio_control.o(i.initBuzzer)
-    initLED                                  0x000024f9   Thumb Code   468  led_control.o(i.initLED)
-    initPWM                                  0x000026d9   Thumb Code   376  motor_control.o(i.initPWM)
-    initUART2                                0x00002861   Thumb Code   210  myuart.o(i.initUART2)
-    initUltrasound                           0x00002949   Thumb Code   140  myultrasound.o(i.initUltrasound)
-    led_moving                               0x000029f1   Thumb Code    56  led_control.o(i.led_moving)
-    led_start                                0x00002a2d   Thumb Code    56  led_control.o(i.led_start)
-    led_stationary                           0x00002a65   Thumb Code    18  led_control.o(i.led_stationary)
-    leftTurn                                 0x00002a79   Thumb Code    24  motor_control.o(i.leftTurn)
-    main                                     0x00002a99   Thumb Code   164  main.o(i.main)
-    motors                                   0x00002b89   Thumb Code   126  main.o(i.motors)
-    music                                    0x00002c0d   Thumb Code   106  main.o(i.music)
-    osRtxErrorNotify                         0x00002c7d   Thumb Code    32  rtx_config.o(i.osRtxErrorNotify)
-    osRtxIdleThread                          0x00002c9d   Thumb Code     4  rtx_config.o(i.osRtxIdleThread)
-    pauseTune                                0x00002ca1   Thumb Code    38  audio_control.o(i.pauseTune)
-    playCelebrate                            0x00002cd5   Thumb Code   198  audio_control.o(i.playCelebrate)
-    playMain                                 0x00002db9   Thumb Code   112  audio_control.o(i.playMain)
-    playStart                                0x00002e41   Thumb Code   118  audio_control.o(i.playStart)
-    red_off                                  0x00002ed1   Thumb Code    14  led_control.o(i.red_off)
-    red_toggle                               0x00002ee5   Thumb Code    14  led_control.o(i.red_toggle)
-    reverse                                  0x00002ef9   Thumb Code    28  motor_control.o(i.reverse)
-    rightTurn                                0x00002f1d   Thumb Code    26  motor_control.o(i.rightTurn)
-    self_drive                               0x00002f41   Thumb Code   134  main.o(i.self_drive)
-    stop                                     0x00002fe5   Thumb Code    16  motor_control.o(i.stop)
-    highPriority                             0x00002ffc   Data          36  main.o(.constdata)
-    aboveNormalPriority                      0x00003020   Data          36  main.o(.constdata)
-    realTime                                 0x00003044   Data          36  main.o(.constdata)
-    osRtxUserSVC                             0x000030c8   Data           4  rtx_lib.o(.constdata)
-    osRtxConfig                              0x000030cc   Data         104  rtx_lib.o(.rodata)
-    os_cb_sections                           0x00003134   Data          56  rtx_lib.o(.rodata)
-    Region$$Table$$Base                      0x00003178   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x00003198   Number         0  anon$$obj.o(Region$$Table)
+    avoidObstacle                            0x000020b1   Thumb Code   256  main.o(i.avoidObstacle)
+    brain                                    0x000021c9   Thumb Code   200  main.o(i.brain)
+    fLeft                                    0x000022ad   Thumb Code    22  motor_control.o(i.fLeft)
+    fRight                                   0x000022cd   Thumb Code    22  motor_control.o(i.fRight)
+    forward                                  0x000022ed   Thumb Code    28  motor_control.o(i.forward)
+    green_moving                             0x00002311   Thumb Code   138  led_control.o(i.green_moving)
+    green_off                                0x000023a1   Thumb Code   100  led_control.o(i.green_off)
+    green_on                                 0x00002409   Thumb Code   100  led_control.o(i.green_on)
+    initBuzzer                               0x00002471   Thumb Code   148  audio_control.o(i.initBuzzer)
+    initLED                                  0x00002515   Thumb Code   468  led_control.o(i.initLED)
+    initPWM                                  0x000026f5   Thumb Code   376  motor_control.o(i.initPWM)
+    initUART2                                0x0000287d   Thumb Code   210  myuart.o(i.initUART2)
+    initUltrasound                           0x00002965   Thumb Code   140  myultrasound.o(i.initUltrasound)
+    led_moving                               0x00002a0d   Thumb Code    56  led_control.o(i.led_moving)
+    led_start                                0x00002a49   Thumb Code    56  led_control.o(i.led_start)
+    led_stationary                           0x00002a81   Thumb Code    18  led_control.o(i.led_stationary)
+    leftTurn                                 0x00002a95   Thumb Code    24  motor_control.o(i.leftTurn)
+    main                                     0x00002ab5   Thumb Code   164  main.o(i.main)
+    motors                                   0x00002ba5   Thumb Code   126  main.o(i.motors)
+    music                                    0x00002c29   Thumb Code   106  main.o(i.music)
+    osRtxErrorNotify                         0x00002c99   Thumb Code    32  rtx_config.o(i.osRtxErrorNotify)
+    osRtxIdleThread                          0x00002cb9   Thumb Code     4  rtx_config.o(i.osRtxIdleThread)
+    pauseTune                                0x00002cbd   Thumb Code    38  audio_control.o(i.pauseTune)
+    playCelebrate                            0x00002cf1   Thumb Code   198  audio_control.o(i.playCelebrate)
+    playMain                                 0x00002dd5   Thumb Code   112  audio_control.o(i.playMain)
+    playStart                                0x00002e5d   Thumb Code   118  audio_control.o(i.playStart)
+    red_off                                  0x00002eed   Thumb Code    14  led_control.o(i.red_off)
+    red_toggle                               0x00002f01   Thumb Code    14  led_control.o(i.red_toggle)
+    reverse                                  0x00002f15   Thumb Code    28  motor_control.o(i.reverse)
+    rightTurn                                0x00002f39   Thumb Code    26  motor_control.o(i.rightTurn)
+    self_drive                               0x00002f5d   Thumb Code   134  main.o(i.self_drive)
+    stop                                     0x00003001   Thumb Code    16  motor_control.o(i.stop)
+    highPriority                             0x00003018   Data          36  main.o(.constdata)
+    aboveNormalPriority                      0x0000303c   Data          36  main.o(.constdata)
+    realTime                                 0x00003060   Data          36  main.o(.constdata)
+    osRtxUserSVC                             0x000030e4   Data           4  rtx_lib.o(.constdata)
+    osRtxConfig                              0x000030e8   Data         104  rtx_lib.o(.rodata)
+    os_cb_sections                           0x00003150   Data          56  rtx_lib.o(.rodata)
+    Region$$Table$$Base                      0x00003194   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x000031b4   Number         0  anon$$obj.o(Region$$Table)
     .bss.os.msgqueue.cb$$Base                0x20000040   Number         0  rtx_lib.o(.bss.os.msgqueue.cb)
     .bss.os.msgqueue.cb$$Limit               0x20000074   Number         0  rtx_lib.o(.bss.os.msgqueue.cb)
     .bss.os.thread.cb$$Base                  0x200000c4   Number         0  rtx_lib.o(.bss.os.thread.cb)
@@ -1651,13 +1652,13 @@ Image Symbol Table
     LEDControlFlag                           0x20000374   Data           4  main.o(.data)
     MusicControlFlag                         0x20000378   Data           4  main.o(.data)
     SelfDriveControlFlag                     0x2000037c   Data           4  main.o(.data)
-    startupTone                              0x20000388   Data          64  audio_control.o(.data)
-    merryChristmas                           0x200003c8   Data        1560  audio_control.o(.data)
-    endTone                                  0x200009e0   Data         200  audio_control.o(.data)
-    tempo                                    0x20000aa8   Data           4  audio_control.o(.data)
-    SystemCoreClock                          0x20000aac   Data           4  system_mkl25z4.o(.data)
-    osRtxInfo                                0x20000ab0   Data         164  rtx_kernel.o(.data.os)
-    __initial_sp                             0x20000c58   Data           0  startup_mkl25z4.o(STACK)
+    startupTone                              0x2000038c   Data          64  audio_control.o(.data)
+    merryChristmas                           0x200003cc   Data        1560  audio_control.o(.data)
+    endTone                                  0x200009e4   Data         200  audio_control.o(.data)
+    tempo                                    0x20000aac   Data           4  audio_control.o(.data)
+    SystemCoreClock                          0x20000ab0   Data           4  system_mkl25z4.o(.data)
+    osRtxInfo                                0x20000ab4   Data         164  rtx_kernel.o(.data.os)
+    __initial_sp                             0x20000c60   Data           0  startup_mkl25z4.o(STACK)
 
 
 
@@ -1667,9 +1668,9 @@ Memory Map of the image
 
   Image Entry point : 0x000000d5
 
-  Load Region LR_1 (Base: 0x00000000, Size: 0x00004cec, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x000032f8])
+  Load Region LR_1 (Base: 0x00000000, Size: 0x00004d0c, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x00003314])
 
-    Execution Region ER_RO (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x00003198, Max: 0xffffffff, ABSOLUTE)
+    Execution Region ER_RO (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x000031b4, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -1790,48 +1791,48 @@ Memory Map of the image
     0x0000201c   0x0000201c   0x00000078   Code   RO          299    i.__NVIC_SetPriority  myuart.o
     0x00002094   0x00002094   0x0000000e   Code   RO         1033    i.__scatterload_copy  mc_p.l(handlers.o)
     0x000020a2   0x000020a2   0x0000000e   Code   RO         1035    i.__scatterload_zeroinit  mc_p.l(handlers.o)
-    0x000020b0   0x000020b0   0x00000104   Code   RO            7    i.avoidObstacle     main.o
-    0x000021b4   0x000021b4   0x000000dc   Code   RO            8    i.brain             main.o
-    0x00002290   0x00002290   0x00000020   Code   RO          129    i.fLeft             motor_control.o
-    0x000022b0   0x000022b0   0x00000020   Code   RO          130    i.fRight            motor_control.o
-    0x000022d0   0x000022d0   0x00000024   Code   RO          131    i.forward           motor_control.o
-    0x000022f4   0x000022f4   0x00000090   Code   RO          228    i.green_moving      led_control.o
-    0x00002384   0x00002384   0x00000068   Code   RO          229    i.green_off         led_control.o
-    0x000023ec   0x000023ec   0x00000068   Code   RO          230    i.green_on          led_control.o
-    0x00002454   0x00002454   0x000000a4   Code   RO          324    i.initBuzzer        audio_control.o
-    0x000024f8   0x000024f8   0x000001e0   Code   RO          231    i.initLED           led_control.o
-    0x000026d8   0x000026d8   0x00000188   Code   RO          132    i.initPWM           motor_control.o
-    0x00002860   0x00002860   0x000000e8   Code   RO          300    i.initUART2         myuart.o
-    0x00002948   0x00002948   0x000000a8   Code   RO          196    i.initUltrasound    myultrasound.o
-    0x000029f0   0x000029f0   0x0000003c   Code   RO          232    i.led_moving        led_control.o
-    0x00002a2c   0x00002a2c   0x00000038   Code   RO          233    i.led_start         led_control.o
-    0x00002a64   0x00002a64   0x00000012   Code   RO          234    i.led_stationary    led_control.o
-    0x00002a76   0x00002a76   0x00000002   PAD
-    0x00002a78   0x00002a78   0x00000020   Code   RO          133    i.leftTurn          motor_control.o
-    0x00002a98   0x00002a98   0x000000f0   Code   RO            9    i.main              main.o
-    0x00002b88   0x00002b88   0x00000084   Code   RO           10    i.motors            main.o
-    0x00002c0c   0x00002c0c   0x00000070   Code   RO           11    i.music             main.o
-    0x00002c7c   0x00002c7c   0x00000020   Code   RO          412    i.osRtxErrorNotify  rtx_config.o
-    0x00002c9c   0x00002c9c   0x00000004   Code   RO          413    i.osRtxIdleThread   rtx_config.o
-    0x00002ca0   0x00002ca0   0x00000034   Code   RO          325    i.pauseTune         audio_control.o
-    0x00002cd4   0x00002cd4   0x000000e4   Code   RO          326    i.playCelebrate     audio_control.o
-    0x00002db8   0x00002db8   0x00000088   Code   RO          327    i.playMain          audio_control.o
-    0x00002e40   0x00002e40   0x00000090   Code   RO          328    i.playStart         audio_control.o
-    0x00002ed0   0x00002ed0   0x00000014   Code   RO          235    i.red_off           led_control.o
-    0x00002ee4   0x00002ee4   0x00000014   Code   RO          236    i.red_toggle        led_control.o
-    0x00002ef8   0x00002ef8   0x00000024   Code   RO          134    i.reverse           motor_control.o
-    0x00002f1c   0x00002f1c   0x00000024   Code   RO          135    i.rightTurn         motor_control.o
-    0x00002f40   0x00002f40   0x000000a4   Code   RO           12    i.self_drive        main.o
-    0x00002fe4   0x00002fe4   0x00000018   Code   RO          136    i.stop              motor_control.o
-    0x00002ffc   0x00002ffc   0x0000006c   Data   RO           13    .constdata          main.o
-    0x00003068   0x00003068   0x00000064   Data   RO          382    .constdata          rtx_lib.o
-    0x000030cc   0x000030cc   0x000000a0   Data   RO          384    .rodata             rtx_lib.o
-    0x0000316c   0x0000316c   0x0000000b   Data   RO          537    .rodata.str1.4      RTX_CM0.lib(rtx_kernel.o)
-    0x00003177   0x00003177   0x00000001   PAD
-    0x00003178   0x00003178   0x00000020   Data   RO         1031    Region$$Table       anon$$obj.o
+    0x000020b0   0x000020b0   0x00000118   Code   RO            7    i.avoidObstacle     main.o
+    0x000021c8   0x000021c8   0x000000e4   Code   RO            8    i.brain             main.o
+    0x000022ac   0x000022ac   0x00000020   Code   RO          129    i.fLeft             motor_control.o
+    0x000022cc   0x000022cc   0x00000020   Code   RO          130    i.fRight            motor_control.o
+    0x000022ec   0x000022ec   0x00000024   Code   RO          131    i.forward           motor_control.o
+    0x00002310   0x00002310   0x00000090   Code   RO          228    i.green_moving      led_control.o
+    0x000023a0   0x000023a0   0x00000068   Code   RO          229    i.green_off         led_control.o
+    0x00002408   0x00002408   0x00000068   Code   RO          230    i.green_on          led_control.o
+    0x00002470   0x00002470   0x000000a4   Code   RO          324    i.initBuzzer        audio_control.o
+    0x00002514   0x00002514   0x000001e0   Code   RO          231    i.initLED           led_control.o
+    0x000026f4   0x000026f4   0x00000188   Code   RO          132    i.initPWM           motor_control.o
+    0x0000287c   0x0000287c   0x000000e8   Code   RO          300    i.initUART2         myuart.o
+    0x00002964   0x00002964   0x000000a8   Code   RO          196    i.initUltrasound    myultrasound.o
+    0x00002a0c   0x00002a0c   0x0000003c   Code   RO          232    i.led_moving        led_control.o
+    0x00002a48   0x00002a48   0x00000038   Code   RO          233    i.led_start         led_control.o
+    0x00002a80   0x00002a80   0x00000012   Code   RO          234    i.led_stationary    led_control.o
+    0x00002a92   0x00002a92   0x00000002   PAD
+    0x00002a94   0x00002a94   0x00000020   Code   RO          133    i.leftTurn          motor_control.o
+    0x00002ab4   0x00002ab4   0x000000f0   Code   RO            9    i.main              main.o
+    0x00002ba4   0x00002ba4   0x00000084   Code   RO           10    i.motors            main.o
+    0x00002c28   0x00002c28   0x00000070   Code   RO           11    i.music             main.o
+    0x00002c98   0x00002c98   0x00000020   Code   RO          412    i.osRtxErrorNotify  rtx_config.o
+    0x00002cb8   0x00002cb8   0x00000004   Code   RO          413    i.osRtxIdleThread   rtx_config.o
+    0x00002cbc   0x00002cbc   0x00000034   Code   RO          325    i.pauseTune         audio_control.o
+    0x00002cf0   0x00002cf0   0x000000e4   Code   RO          326    i.playCelebrate     audio_control.o
+    0x00002dd4   0x00002dd4   0x00000088   Code   RO          327    i.playMain          audio_control.o
+    0x00002e5c   0x00002e5c   0x00000090   Code   RO          328    i.playStart         audio_control.o
+    0x00002eec   0x00002eec   0x00000014   Code   RO          235    i.red_off           led_control.o
+    0x00002f00   0x00002f00   0x00000014   Code   RO          236    i.red_toggle        led_control.o
+    0x00002f14   0x00002f14   0x00000024   Code   RO          134    i.reverse           motor_control.o
+    0x00002f38   0x00002f38   0x00000024   Code   RO          135    i.rightTurn         motor_control.o
+    0x00002f5c   0x00002f5c   0x000000a4   Code   RO           12    i.self_drive        main.o
+    0x00003000   0x00003000   0x00000018   Code   RO          136    i.stop              motor_control.o
+    0x00003018   0x00003018   0x0000006c   Data   RO           13    .constdata          main.o
+    0x00003084   0x00003084   0x00000064   Data   RO          382    .constdata          rtx_lib.o
+    0x000030e8   0x000030e8   0x000000a0   Data   RO          384    .rodata             rtx_lib.o
+    0x00003188   0x00003188   0x0000000b   Data   RO          537    .rodata.str1.4      RTX_CM0.lib(rtx_kernel.o)
+    0x00003193   0x00003193   0x00000001   PAD
+    0x00003194   0x00003194   0x00000020   Data   RO         1031    Region$$Table       anon$$obj.o
 
 
-    Execution Region ER_RW (Exec base: 0x1ffff000, Load base: 0x00003198, Size: 0x00001b54, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x00000160])
+    Execution Region ER_RW (Exec base: 0x1ffff000, Load base: 0x000031b4, Size: 0x00001b58, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x00000160])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -1841,20 +1842,20 @@ Memory Map of the image
     0x200000c4   COMPRESSED   0x00000088   Data   RW          380    .bss.os.thread.cb   rtx_lib.o
     0x2000014c   COMPRESSED   0x00000004   PAD
     0x20000150   COMPRESSED   0x00000200   Data   RW          381    .bss.os.thread.stack  rtx_lib.o
-    0x20000350   COMPRESSED   0x00000034   Data   RW           14    .data               main.o
-    0x20000384   COMPRESSED   0x00000004   Data   RW          237    .data               led_control.o
-    0x20000388   COMPRESSED   0x00000724   Data   RW          329    .data               audio_control.o
-    0x20000aac   COMPRESSED   0x00000004   Data   RW          454    .data               system_mkl25z4.o
-    0x20000ab0   COMPRESSED   0x000000a4   Data   RW          538    .data.os            RTX_CM0.lib(rtx_kernel.o)
+    0x20000350   COMPRESSED   0x00000038   Data   RW           14    .data               main.o
+    0x20000388   COMPRESSED   0x00000004   Data   RW          237    .data               led_control.o
+    0x2000038c   COMPRESSED   0x00000724   Data   RW          329    .data               audio_control.o
+    0x20000ab0   COMPRESSED   0x00000004   Data   RW          454    .data               system_mkl25z4.o
+    0x20000ab4   COMPRESSED   0x000000a4   Data   RW          538    .data.os            RTX_CM0.lib(rtx_kernel.o)
 
 
-    Execution Region ER_ZI (Exec base: 0x20000b54, Load base: 0x000032f8, Size: 0x00000104, Max: 0xffffffff, ABSOLUTE)
+    Execution Region ER_ZI (Exec base: 0x20000b58, Load base: 0x00003314, Size: 0x00000108, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000b54        -       0x00000001   Zero   RW          921    .bss.PendST         RTX_CM0.lib(os_systick.o)
-    0x20000b55   0x000032f8   0x00000003   PAD
-    0x20000b58        -       0x00000100   Zero   RW          440    STACK               startup_mkl25z4.o
+    0x20000b58        -       0x00000001   Zero   RW          921    .bss.PendST         RTX_CM0.lib(os_systick.o)
+    0x20000b59   0x00003314   0x00000007   PAD
+    0x20000b60        -       0x00000100   Zero   RW          440    STACK               startup_mkl25z4.o
 
 
 ==============================================================================
@@ -1866,7 +1867,7 @@ Image component sizes
 
        724        110          0       1828          0       5335   audio_control.o
       1034         52          0          4          0       4397   led_control.o
-      1396        218        108         52          0     234852   main.o
+      1424        218        108         56          0     234844   main.o
        620         78          0          0          0       3845   motor_control.o
        352         32          0          0          0       1384   myuart.o
        328         44          0          0          0       9735   myultrasound.o
@@ -1876,7 +1877,7 @@ Image component sizes
        412         42          0          4          0       1647   system_mkl25z4.o
 
     ----------------------------------------------------------------------
-      4962        614        592       6832        256     272394   Object Totals
+      4990        614        592       6836        256     272386   Object Totals
          0          0         32          0          0          0   (incl. Generated)
          4          0          0          4          0          0   (incl. Padding)
 
@@ -1920,8 +1921,8 @@ Image component sizes
        208          6          0          0          0         88   dmul.o
 
     ----------------------------------------------------------------------
-      7130        344         12        164          4     124876   Library Totals
-        12          0          1          0          3          0   (incl. Padding)
+      7130        344         12        164          8     124876   Library Totals
+        12          0          1          0          7          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -1932,7 +1933,7 @@ Image component sizes
        556         22          0          0          0        444   mf_p.l
 
     ----------------------------------------------------------------------
-      7130        344         12        164          4     124876   Library Totals
+      7130        344         12        164          8     124876   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -1941,15 +1942,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     12092        958        604       6996        260     395082   Grand Totals
-     12092        958        604        352        260     395082   ELF Image Totals (compressed)
-     12092        958        604        352          0          0   ROM Totals
+     12120        958        604       7000        264     395074   Grand Totals
+     12120        958        604        352        264     395074   ELF Image Totals (compressed)
+     12120        958        604        352          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                12696 (  12.40kB)
-    Total RW  Size (RW Data + ZI Data)              7256 (   7.09kB)
-    Total ROM Size (Code + RO Data + RW Data)      13048 (  12.74kB)
+    Total RO  Size (Code + RO Data)                12724 (  12.43kB)
+    Total RW  Size (RW Data + ZI Data)              7264 (   7.09kB)
+    Total ROM Size (Code + RO Data + RW Data)      13076 (  12.77kB)
 
 ==============================================================================
 

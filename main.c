@@ -141,6 +141,9 @@ void avoidObstacle(void *argument) {
 			// stop
 			rx_data = 0x1E;
 			osEventFlagsSet(instructionFlag, 0x01U);
+			osDelay(100);
+			rx_data = 0b100;
+			osEventFlagsSet(instructionFlag, 0x01U);
 		}
 	}
 }
@@ -149,7 +152,7 @@ void avoidObstacle(void *argument) {
 
 
 void brain(void *argument) {
-	int connected = 0;
+	static int connected = 0;
 	for (;;) {
 		osEventFlagsWait(instructionFlag, 0x01U, osFlagsWaitAll, osWaitForever);
 		/** Read rx_data and set other thread flags */
