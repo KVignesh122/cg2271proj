@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\mini_proj.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\mini_proj.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Wed Nov 10 23:40:01 2021
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Thu Nov 11 13:40:10 2021
 <BR><P>
 <H3>Maximum Stack Usage =        176 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -768,7 +768,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> main.o(i.main)
 </UL>
-<P><STRONG><a name="[24]"></a>PORTA_IRQHandler</STRONG> (Thumb, 74 bytes, Stack size 8 bytes, main.o(i.PORTA_IRQHandler))
+<P><STRONG><a name="[24]"></a>PORTA_IRQHandler</STRONG> (Thumb, 66 bytes, Stack size 8 bytes, main.o(i.PORTA_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = PORTA_IRQHandler &rArr; osEventFlagsSet &rArr; osRtxPostProcess &rArr; osRtxErrorNotify &rArr; __ARM_common_switch8
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osEventFlagsSet
@@ -820,7 +820,7 @@ Global Symbols
 
 <P><STRONG><a name="[be]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
 
-<P><STRONG><a name="[45]"></a>avoidObstacle</STRONG> (Thumb, 616 bytes, Stack size 0 bytes, main.o(i.avoidObstacle))
+<P><STRONG><a name="[45]"></a>avoidObstacle</STRONG> (Thumb, 234 bytes, Stack size 0 bytes, main.o(i.avoidObstacle))
 <BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = avoidObstacle &rArr; osEventFlagsSet &rArr; osRtxPostProcess &rArr; osRtxErrorNotify &rArr; __ARM_common_switch8
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osEventFlagsWait
@@ -931,7 +931,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[40]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED
 </UL>
 
-<P><STRONG><a name="[a2]"></a>leftTurn</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, motor_control.o(i.leftTurn))
+<P><STRONG><a name="[a2]"></a>leftTurn</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, motor_control.o(i.leftTurn))
 <BR><BR>[Called By]<UL><LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
 </UL>
 
@@ -1049,7 +1049,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
 </UL>
 
-<P><STRONG><a name="[a3]"></a>rightTurn</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, motor_control.o(i.rightTurn))
+<P><STRONG><a name="[a3]"></a>rightTurn</STRONG> (Thumb, 26 bytes, Stack size 0 bytes, motor_control.o(i.rightTurn))
 <BR><BR>[Called By]<UL><LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motors
 </UL>
 

@@ -75,6 +75,7 @@ void initPWM(void){
 	
 	TPM2_C1SC &= ~((TPM_CnSC_ELSB_MASK) | (TPM_CnSC_ELSA_MASK) | (TPM_CnSC_MSB_MASK) | (TPM_CnSC_MSA_MASK));
 	TPM2_C1SC |= (TPM_CnSC_MSB(1) | TPM_CnSC_MSA(0) | TPM_CnSC_ELSB(1) | TPM_CnSC_ELSA(0)); // Edge-aligned PWM, High-true pulses (clear Output on match, set Output on reload)
+
 }
 
 
@@ -82,7 +83,7 @@ void forward(int speed){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
 	leftMotors = speed*(2000/100);
-	rightMotors = speed*(2000/100);
+	rightMotors = speed*(1900/100);
 }
 
 void reverse(int speed){
@@ -100,24 +101,22 @@ void stop(void){
 }
 
 void leftTurn(int speed){
-	leftRevMotors = speed*(1200/100);
+	leftRevMotors = speed*(800/100);
 	rightRevMotors = 0;
 	leftMotors = 0;
-	rightMotors = speed*(1950/100);
+	rightMotors = speed*(1200/100);
 }
 
 void rightTurn(int speed){
 	leftRevMotors = 0;
-	rightRevMotors = speed*(1300/100);
-	leftMotors = speed*(1800/100);
+	rightRevMotors = speed*(800/100);
+	leftMotors = speed*(1200/100);
 	rightMotors = 0;
 }
 
 void fRight(int speed){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
-	//leftMotors = speed*(1200/100);
-	//rightMotors = speed*(100/100);
 	leftMotors = speed*(2000/100);
 	rightMotors = speed*(100/100);
 }
@@ -126,5 +125,5 @@ void fLeft(int speed){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
 	leftMotors = speed*(100/100);
-	rightMotors = speed*(1200/100);
+	rightMotors = speed*(2000/100);
 }

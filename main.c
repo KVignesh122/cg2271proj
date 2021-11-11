@@ -19,7 +19,7 @@
  *---------------------------------------------------------------------------*/
 volatile unsigned int rx_data = 0x0U;
 volatile unsigned int counter = 0;
-volatile unsigned int checker = 0;
+//volatile unsigned int checker = 0;
  
 osThreadId_t motorThreadID;
 osThreadId_t brainThreadID;
@@ -62,7 +62,7 @@ void PORTA_IRQHandler(void) {
 	if ((PORTA->ISFR & MASK(ECHO)) && counter < 0xFF0) { //Ensure the wave received was only short amount of time of delay
 		osEventFlagsSet(SelfDriveControlFlag, 0x4U);
 		//osEventFlagsClear(SelfDriveControlFlag, 0x2U); //Should clear itself
-		checker = counter; //To check how far the object is
+		//checker = counter; //To check how far the object is
 		counter = 0xC2271;
 	} else {
 		counter = 0x4501;
@@ -78,7 +78,7 @@ void self_drive(void *argument) {
 		osEventFlagsClear(MusicControlFlag, 0x5U);
 		osEventFlagsSet(LEDControlFlag, 0x4U);
 		osEventFlagsClear(LEDControlFlag, 0x2U);
-		osDelay(100);
+		osDelay(100); //To ensure all threads finish
 		
 		// move forward
 		rx_data = 0x10;
@@ -114,7 +114,6 @@ void avoidObstacle(void *argument) {
 			rx_data = 0x1E;
 			osEventFlagsSet(instructionFlag, 0x01U);
 			osDelay(1000);
-			
 			
 			// loop around
 			rx_data = 0x1A;
