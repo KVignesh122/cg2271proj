@@ -149,43 +149,46 @@ void avoidObstacle(void *argument) {
 
 
 void brain(void *argument) {
+	int connected = 0;
 	for (;;) {
 		osEventFlagsWait(instructionFlag, 0x01U, osFlagsWaitAll, osWaitForever);
 		/** Read rx_data and set other thread flags */
 		// Movement command
-		if (rx_data & 0b00010000) {
-			osThreadFlagsSet(motorThreadID, 0x1FU);
-			osEventFlagsSet(MusicControlFlag, 0x2U);
-			
-			 //Stop movement command
-			if (rx_data == 0b00011110){
-				osEventFlagsSet(LEDControlFlag, 0x2U);
-				osEventFlagsClear(LEDControlFlag, 0x4U);
-			} 
-			
-			// Movement in any direction
-			else {
-				osEventFlagsSet(LEDControlFlag, 0x4U);
-				osEventFlagsClear(LEDControlFlag, 0x2U);
-			}
-		}
-		
-		//Self-Driving
-		else if (rx_data == 0b00000010) {
-			osEventFlagsSet(SelfDriveControlFlag, 0x2U); 
-		}
-		
-		// Connected
-		else if (rx_data == 0b00000001) {
+		if (!connected) {
+			if (rx_data == 0b00000001) {
 			osEventFlagsSet(LEDControlFlag, 0x1U);
 			osEventFlagsSet(MusicControlFlag, 0x1U);
-		}
-		
-		// Finished
-		else if (rx_data == 0b100) {
-			osEventFlagsClear(MusicControlFlag, 0x2U);
-			stop();
-			osEventFlagsSet(MusicControlFlag, 0x4U);
+			connected = 1;
+			}
+		} else {
+			if (rx_data & 0b00010000) {
+				osThreadFlagsSet(motorThreadID, 0x1FU);
+				osEventFlagsSet(MusicControlFlag, 0x2U);
+				
+				 //Stop movement command
+				if (rx_data == 0b00011110){
+					osEventFlagsSet(LEDControlFlag, 0x2U);
+					osEventFlagsClear(LEDControlFlag, 0x4U);
+				} 
+				
+				// Movement in any direction
+				else {
+					osEventFlagsSet(LEDControlFlag, 0x4U);
+					osEventFlagsClear(LEDControlFlag, 0x2U);
+				}
+			}
+			
+			//Self-Driving
+			else if (rx_data == 0b00000010) {
+				osEventFlagsSet(SelfDriveControlFlag, 0x2U); 
+			}
+			
+			// Finished
+			else if (rx_data == 0b100) {
+				osEventFlagsClear(MusicControlFlag, 0x2U);
+				stop();
+				osEventFlagsSet(MusicControlFlag, 0x4U);
+			}
 		}
 	}
 }
