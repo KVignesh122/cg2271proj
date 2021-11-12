@@ -38,8 +38,8 @@ int wait30 = 30000; // time to reconnect when connection is lost.
 // Josh
 const char* ssid = "Josh Lee's Phone";
 const char* password = "bananananana";
-IPAddress local_IP(192, 168, 104, 117);
-IPAddress gateway(192, 168, 104, 240);
+IPAddress local_IP(192, 168, 207, 117);
+IPAddress gateway(192, 168, 207, 188);
 
 //Don't need to touch
 IPAddress subnet(255, 255, 255, 0);

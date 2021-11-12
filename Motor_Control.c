@@ -82,8 +82,8 @@ void initPWM(void){
 void forward(int speed){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
-	leftMotors = speed*(2000/100);
-	rightMotors = speed*(1900/100);
+	leftMotors = speed*(1700/100);
+	rightMotors = speed*(1800/100);
 }
 
 void reverse(int speed){
@@ -101,29 +101,29 @@ void stop(void){
 }
 
 void leftTurn(int speed){
-	leftRevMotors = speed*(800/100);
+	leftRevMotors = speed*(500/100);
 	rightRevMotors = 0;
 	leftMotors = 0;
-	rightMotors = speed*(1200/100);
+	rightMotors = speed*(800/100);
 }
 
 void rightTurn(int speed){
 	leftRevMotors = 0;
-	rightRevMotors = speed*(800/100);
-	leftMotors = speed*(1200/100);
+	rightRevMotors = speed*(500/100);
+	leftMotors = speed*(800/100);
 	rightMotors = 0;
 }
 
 void fRight(int speed){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
-	leftMotors = speed*(1800/100);
-	rightMotors = speed*(100/100);
+	leftMotors = speed*(1400/100);
+	rightMotors = speed*(310/100);
 }
 
 void fLeft(int speed){
 	leftRevMotors = 0;
 	rightRevMotors = 0;
-	leftMotors = speed*(100/100);
-	rightMotors = speed*(1800/100);
+	leftMotors = speed*(310/100);
+	rightMotors = speed*(1400/100);
 }
