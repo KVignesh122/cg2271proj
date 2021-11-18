@@ -3,12 +3,12 @@
 
 #define PTB0_Pin 0 // TPM1_CH0
 #define PTB1_Pin 1 // TPM1_CH1
-#define leftMotors TPM1_C1V // Green Wire, chip 1 A1 ? Vig switched TPM1_C0V and TPM1_C1V so not sure if wire color comment is still correct.
-#define rightMotors TPM1_C0V // Blue Wire, chip 1 B1 ? Vig switched TPM1_C0V and TPM1_C1V so not sure if wire color comment is still correct.
+#define leftMotors TPM1_C1V // Green Wire, chip 1 A1
+#define rightMotors TPM1_C0V // Blue Wire, chip 1 B1
 #define PTB2_Pin 2 // TPM2_CH0
 #define PTB3_Pin 3 // TPM2_CH1
-#define leftRevMotors TPM2_C1V // Yellow Wire, chip 2 A1 ? Vig switched TPM2_C0V and TPM2_C1V so not sure if wire color comment is still correct.
-#define rightRevMotors TPM2_C0V // Orange Wire, chip 2 B1 ? Vig switched TPM2_C0V and TPM2_C1V so not sure if wire color comment is still correct.
+#define leftRevMotors TPM2_C1V // Yellow Wire, chip 2 A1
+#define rightRevMotors TPM2_C0V // Orange Wire, chip 2 B1
 
 void initPWM(void){
 	
