@@ -1,0 +1,7 @@
+# Keil build outputs and per-user layouts
+/Objects/
+/Listings/
+*.uvguix.*
+
+# Local ESP32 network settings
+/esp32_webserver_ai2/WiFiConfig.h

@@ -1,13 +1,9 @@
 // Load Wi-Fi library
 #include <WiFi.h>
+#include "WiFiConfig.h"
 
 #define RXD2 16
 #define TXD2 17
-
-// Replace with your network credentials
-
-//const char* ssid = "Redmi Note 9S_1993";
-//const char* password = "Lyz1999/2";
 
 // Set web server port number to 80
 WiFiServer server(80);
@@ -28,23 +24,6 @@ unsigned long previousTime = 0;
 // Define timeout time in milliseconds (example: 2000ms = 2s)
 const long timeoutTime = 2000;
 int wait30 = 30000; // time to reconnect when connection is lost.
-
-// Vignesh
-//const char* ssid = "Vignesh S20";
-//const char* password = "test1234";
-//IPAddress local_IP(192, 168, 95, 117);
-//IPAddress gateway(192, 168, 95, 92);
-
-// Josh
-const char* ssid = "Josh Lee's Phone";
-const char* password = "bananananana";
-IPAddress local_IP(192, 168, 207, 117);
-IPAddress gateway(192, 168, 207, 188);
-
-//Don't need to touch
-IPAddress subnet(255, 255, 255, 0);
-IPAddress primaryDNS(8, 8, 8, 8);
-IPAddress secondaryDNS(8, 8, 4, 4); 
 
 void setup() {
   Serial.begin(115200);
