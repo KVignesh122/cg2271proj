@@ -8,13 +8,17 @@ I (Kumaravel Vignesh) tuned motor PWM and buzzer timing, and integrated LED and 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    Client["Phone or laptop"] -->|HTTP over Wi-Fi| ESP["ESP32 bridge"]
-    ESP -->|"UART commands · 9600 baud"| MCU["KL25Z · CMSIS-RTOS2 / RTX5"]
-    Sensor["Ultrasonic sensor"] <-->|"Trigger / echo"| MCU
-    MCU -->|"PWM"| Motors["Motor drivers"]
-    MCU --> Indicators["LEDs and buzzer"]
+```
+Phone or laptop
+  │ HTTP over Wi-Fi
+  ▼
+ESP32 bridge
+  │ UART commands (9600 baud)
+  ▼
+KL25Z (CMSIS-RTOS2 / RTX5)
+  ├── Ultrasonic sensor (trigger out, echo in)
+  ├── Motor drivers (PWM)
+  └── LEDs and buzzer
 ```
 
 The KL25Z uses six threads for command dispatch, motor drive, LEDs, audio, forward motion during autonomous mode, and obstacle response. UART receive and ultrasonic echo interrupts signal threads through RTOS event flags. Command dispatch uses thread flags to wake the motor thread. [KL25Z firmware](main.c)
